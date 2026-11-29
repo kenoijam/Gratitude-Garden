@@ -679,17 +679,35 @@
        --gg-t-md  16     fields and button labels. **16 IS A FLOOR**: iOS
                          zooms a focused field under 16 and never zooms back
        --gg-t-lg  21     a heading inside a card
-       --gg-t-xl  34     the page title
+       --gg-t-xl  26     a heading inside a WIDE card, or one standing alone
+       --gg-t-2xl 34     the page title
 
-     Five sizes against eighteen. Everything between them was a number
+     SIX, AND THE SIXTH WAS THE MISSING STEP. It was five, and the jump from
+     21 to 34 is 1.62 where every other step is about 1.25, so a heading that
+     was too big for a card and too small for a page title had nowhere to go:
+     the shared garden's six card titles were sitting at 32 and 28, both of
+     them off the scale, for exactly that reason. From 14 the major third
+     runs 17.5, 21.9, 27.3, 34.1, so 26 is the step the scale already implied
+     and this project's own notes had already named it ('a heading inside a
+     card is 26px').
+
+     Six sizes against eighteen. Everything between them was a number
      somebody reached for once.
+
+     THE CONTROL HEIGHT IS ONE NUMBER TOO. `--gg-ctl-h` is 46px, which is
+     this project's own recorded touch target and was already the phone
+     value: a 16px label in a box that fits it exactly is about 30px tall,
+     which is under what a thumb reliably hits. Applied as a `min-height`, so
+     a taller control (a two line label) still grows.
 
      THE SURFACES ARE TWO, NOT FOUR. `snow` is `#fffafa`, a PINK-tinted white
      at hue 0; `#fdfbf2` is a cream-tinted one at hue 49; `#ffffff` is
      neutral. Three whites inside one card is what the author saw. */
   var SYS = ":root{" +
       "--gg-r-pill:999px;--gg-r-ctl:12px;--gg-r-card:18px;--gg-r-sm:8px;" +
-      "--gg-t-xs:12px;--gg-t-sm:14px;--gg-t-md:16px;--gg-t-lg:21px;--gg-t-xl:34px;" +
+      "--gg-t-xs:12px;--gg-t-sm:14px;--gg-t-md:16px;" +
+      "--gg-t-lg:21px;--gg-t-xl:26px;--gg-t-2xl:34px;" +
+      "--gg-ctl-h:46px;" +
       /* THE CARD IS THE LETTER'S OWN `#fffdf7`, which is the warm white this
          project already uses for the one surface it designed on purpose. */
       "--gg-surface:#fffdf7;--gg-field:#fdfbf2;--gg-line:#bde0d6;--gg-focus:#26a69a;}";

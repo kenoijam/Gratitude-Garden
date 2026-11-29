@@ -118,6 +118,138 @@ freeze is for.**
   `.section-dust` canvases, and the personal garden's sign in gate with the
   same twelve scripts.
 
+## ONE BUTTON, ONE TYPE SCALE, ONE QUESTION CONTAINER (v2 ONLY)
+
+Run with the `frontend-design` skill across the landing page and both
+gardens, and **the counting is the finding** rather than anything that was
+judged by eye. Before this pass: **18 distinct font sizes** in the two garden
+sketches and their stylesheets, **26 distinct button paddings**, and on the
+landing page nine buttons that were 50px pills against one that was a 12px
+rounded rectangle.
+
+**IT IS v2 ONLY, ON THE AUTHOR'S INSTRUCTION, AND THE COST IS ON THE RECORD.**
+Applying it to both copies identically was offered and refused. So the
+experiment table's last row, "everything else: identical", is now untrue on
+TYPE SIZE and CARD WIDTH as well as on the personal garden's flow: every
+garden screen in the after is tidier than the same screen in the before, on
+something the nine listed features do not cover. **That is a second unlisted
+difference, and like the flow one it is the author's to word rather than
+mine.** It is recorded here so it is not discovered during a viva.
+
+### THE SCALE GAINED ITS MISSING STEP, AND NOTHING HAD EVER USED IT
+
+- **`--gg-t-*` WAS PUBLISHED AND REFERENCED BY NOTHING.** Swept: **zero**
+  uses across every file in v2. The radii were applied everywhere; the type
+  scale was written down and then every size was typed out by hand again,
+  which is how eighteen of them accumulated under a published five.
+- **THE HOLE WAS AT 26.** The scale ran 12, 14, 16, 21, 34, and 21 to 34 is a
+  jump of 1.62 where every other step is about 1.25. So a heading too big for
+  a card and too small for a page title had nowhere to go, which is exactly
+  what the shared garden's 32 and 28 were. From 14 the major third runs 17.5,
+  21.9, 27.3, 34.1, so **26 is the step the scale already implied** and this
+  file had already named it in prose. It is `--gg-t-xl`, and 34 became
+  `--gg-t-2xl`.
+- **`--gg-ctl-h` 46px IS THE ONE CONTROL HEIGHT**, this project's own
+  recorded touch target and already the phone figure. Applied as a
+  `min-height`, so a wrapped label still grows.
+
+### THE LANDING PAGE'S BUTTON IS ONE OBJECT, AND THE BORDER IS WHY IT IS
+
+- **THE HERO'S WAS THE ONLY RECTANGLE.** `.hero-btn` was `border-radius:
+  12px` at a 1.04rem label while `.btn-primary`, `.btn-outline` and the two
+  card buttons were 50px pills at 1rem and 0.92rem. **The page's most
+  important control was the one that did not match it.** Nine agreed and one
+  did not, so the pill is the smaller change and the hero keeps its weight
+  through colour and size instead of through a different shape.
+- **THREE LABEL SIZES INSIDE TWELVE PERCENT IS NOISE, NOT A SCALE.**
+  0.92rem, 1rem and 1.04rem. `--btn-size` is **16px and deliberately NOT
+  1rem**, which on this page's 17px root is 17: a button label is a control
+  rather than body copy, so it should not scale with the reading size, and 16
+  is what both gardens now carry and the iOS floor besides. **One label size
+  in the whole project.**
+- **TWO HORIZONTAL PADDINGS AND ONE VERTICAL.** `--btn-pad-x` 2.4rem for a
+  button standing on the page, `--btn-pad-x-card` 1.8rem for one inside a
+  card, which is a step that means something; `--btn-pad-y` is one number, so
+  height never varies with width.
+- **THE BORDER IS WHAT MADE THEM THREE HEIGHTS, AND MATCHING THE PADDING WAS
+  NOT ENOUGH.** Measured at 1024 on identical padding: a filled button with
+  `border: none` came out **49** tall, the hero's 1.5px bordered one **52**
+  and `.btn-outline`'s 2.5px one **54**. Border is part of a box's height.
+  `--btn-border` is 1.5px on every one of them, differing only in COLOUR,
+  which on a filled button is its own background and so invisible, and 1.5 is
+  the project's own line weight (the garden tiles, the corner icons, every
+  stroked icon). **`.btn-primary:hover` has to move its `border-color` with
+  its background** or a darker ring shows on hover.
+- **`.hero-btn` NEEDED ITS OWN `font-size`, NOT ONLY ITS LABEL'S.** The label
+  is a span; left alone, the element's line box was struck from the inherited
+  17px root and the button came out 53 against everything else's 49.
+- **`.cta-link` TOOK `.hero-link`'S HOVER.** They are the same control, the
+  quiet link beside the one loud button, at the top of the page and at the
+  bottom, and one lifted and thickened its underline while the other changed
+  colour alone. That inconsistency was introduced one commit earlier by
+  fixing the hero's.
+- **Measured after at 1280, 820 and 390**: every button on the page reports
+  **16px / 50px / 52 tall / 1.5px**, one value across the set, and
+  `scrollWidth === clientWidth` at every scroll position.
+
+### THE TWO GARDENS NOW ASK THEIR QUESTIONS ON ONE CARD
+
+- **THE SHARED GARDEN HAD NO HELPERS AT ALL**, where the personal garden has
+  `gcard`, `gtitle`, `ghead`, `gsub` and `gbtn`. So its six cards were built
+  by hand and measured **540, 540, 540, 540, 540 and 420** wide against the
+  personal garden's uniform 460, on three paddings, with **five titles at 42
+  and one at 28** against the personal garden's 34. The same words, "Your
+  Flower", were a 34px page title in one garden and a 28px card heading in
+  the other.
+- **`gcard` IS NOW IN BOTH SKETCHES, CHARACTER FOR CHARACTER**, and the rule
+  is the growth sequence's own: **edit one and edit the other.**
+- **THE PICKER IS THE ONE STATED EXCEPTION.** `selectCard` keeps 540, because
+  eight tiles inside 404px of content fall to two narrow columns and that
+  screen gets considerably taller on a laptop. One exception that is written
+  down beats five widths that were not.
+- **FIVE OF THE PERSONAL GARDEN'S EIGHT CARDS COPIED `gcard`'S BODY BY HAND**,
+  and two of those copies carried **`max-width: "460"` with no unit**. A
+  unitless non-zero length is invalid CSS and is dropped silently, so the
+  gratitude card and the moments card had no max-width at all and were held
+  in only by the `width` beside it. **A helper that is duplicated rather than
+  called is a helper that has already failed.**
+- **`gcard`'s `wide` PARAMETER IS DELETED.** The picker passed `true` and the
+  body ignored it, which is worse than not offering it.
+- **THREE WRAPS OF SIX CARRIED 16px OF THEIR OWN PADDING** in the shared
+  garden, so on a phone the same card measured 367 inside the bare wraps and
+  358 inside these: two gutters from two different elements for one screen.
+  The padding is gone and the card's own `min(94vw, 460px)` is the gutter.
+- **THE TITLE IS 34 IN BOTH GARDENS NOW, AND THE PLACEMENT STILL DIFFERS.**
+  Inside the card here, above it there, which is the author's own decision
+  and is now the ONLY axis the two disagree on. 34 over a 14px sub is 2.43,
+  which is the interval this file already records wanting; 42 over 16 was
+  2.63 and the 28 was nothing at all.
+- **`.gg-btn` AND `.gg-back` WERE 18px WHILE `gbtn` WROTE 16 INLINE**, so the
+  same forward action was two sizes depending on which garden you stood in
+  and which of the two helpers built the button. Both are `--gg-t-md` now
+  with `--gg-ctl-h`. The 768 block still takes buttons to 18 at 52px tall,
+  which is a touch target rather than drift.
+- **Measured after at 1280 and 390, both gardens, all fourteen cards**: every
+  question container is **460 on a laptop (the picker 540) and 367 at left 12
+  on a phone**, every title one size, every sub 14, every button
+  16px/46px-min, and no page scrolls sideways.
+
+### WHAT WAS DELIBERATELY NOT SWEPT
+
+- **THE LANDING PAGE'S OWN RADII AND TYPE.** Its `.cta-inner` is an 820px
+  card at 28 and its section titles run on `vw` clamps that are measured and
+  recorded; mapping a 460px garden card's 18 onto them would be the
+  one-radius-for-everything fault the skill names. Only the BUTTONS were
+  unified, because a button is the one element a visitor has to recognise
+  instantly and it may differ by weight and never by shape.
+- **THE REMAINING SMALL SIZES IN THE SKETCHES.** 13px back links, 12.5px
+  chips and the 13.5px identity row are still hand written. They are inside
+  cards that are now uniform, and moving them is a separate pass with
+  contrast re-measured wherever a size crosses 16px or 18.66px.
+- **THE DEAD `powderblue` FOCUS RULE** near the top of both garden
+  stylesheets. It has never fired, the real focus treatment at the end of
+  each file is already correct, and this file already records both facts.
+
 ## THE ONE-SCREEN LANDING PAGE IS REVERSED, AND THE CUTS SURVIVED IT
 
 **The page scrolls again and the side rail is back.** The one-screen pass

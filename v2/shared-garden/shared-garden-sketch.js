@@ -4284,7 +4284,33 @@ whereWrap.style("display", "none");
 whereWrap.style("z-index", "100");
 whereWrap.style("pointer-events", "auto");
 
-const whereCard = createDiv().addClass("gg-card").parent(whereWrap);
+/* ═══════════ ONE QUESTION CONTAINER, AND IT IS THE PERSONAL GARDEN'S ═══════
+   Measured at 1024 before this pass, the five cards this garden asks its
+   questions on were 540, 540, 540, 540 and 420 wide, on three different
+   paddings, while the personal garden asked the same kind of question on a
+   card that is 460 everywhere. Nothing chose those numbers; they were
+   written at different times, which is the whole of what "uniform them" is
+   about.
+
+   IT IS `gcard` IN `personal-garden-sketch.js`, CHARACTER FOR CHARACTER.
+   The two sketches are hand ported copies of each other and this project
+   already pays for that in seven places, so the rule is the growth
+   sequence's own: **edit one and edit the other.**
+
+   THE PICKER IS THE ONE EXCEPTION AND IT IS DELIBERATE. `selectCard` keeps
+   its own width because eight tiles inside 404px of content fall to two
+   columns and that screen gets considerably taller on a laptop. One stated
+   exception beats five accidental widths. */
+function gcard(wrap) {
+  const c = createDiv().addClass("gg-card").parent(wrap);
+  c.style("max-width", "460px");
+  c.style("width", "min(460px, 92vw)");
+  c.style("box-sizing", "border-box");
+  c.style("padding", "24px 28px 20px 28px");
+  return c;
+}
+
+const whereCard = gcard(whereWrap);
 /* ═══════════ THE STEP'S QUESTION IS THE TITLE, NOT THE GARDEN'S NAME
    It read "The Shared Garden", which is the one entry screen in either
    garden that NAMED itself instead of asking anything: the personal
@@ -4440,7 +4466,7 @@ circlesWrap.style("display", "none");
 circlesWrap.style("z-index", "100");
 circlesWrap.style("pointer-events", "auto");
 
-const circlesCard = createDiv().addClass("gg-card").parent(circlesWrap);
+const circlesCard = gcard(circlesWrap);
 createElement("h1", "A circle").addClass("gg-title").parent(circlesCard);
 createP("A garden only the people you give the code to can see. It empties at midnight, like the open one.")
   .addClass("gg-sub").parent(circlesCard);
@@ -4624,7 +4650,7 @@ landingWrap.style("display", "flex");
 landingWrap.style("z-index", "100");
 landingWrap.style("pointer-events", "auto");
 
-const card = createDiv().addClass("gg-card").parent(landingWrap);
+const card = gcard(landingWrap);
 /* ARRIVING BY LINK IS JOINING. Somebody handed a circle's link has plainly
    been invited into it, so it goes into this browser's list on arrival and
    they never have to keep the message it came in. The code is its own name
@@ -4818,7 +4844,7 @@ usernameWrap = createDiv().id("username-wrap").parent(root).addClass("gg-wrap");
 usernameWrap.style("z-index", "100");
 usernameWrap.style("pointer-events", "auto");
 
-const usernameCard = createDiv().addClass("gg-card").parent(usernameWrap);
+const usernameCard = gcard(usernameWrap);
 
 createElement("h2", "Choose Your Username").addClass("gg-title").parent(usernameCard);
 createP("Your chosen name will appear on your flower in the garden")
@@ -4926,10 +4952,11 @@ const selectTitle = createElement("h2", titleText)
 .parent(selectCard);
 
 selectTitle.style("text-align", "center");
+/* NO SIZE OVERRIDE ON A PHONE. It set 28 here while the stylesheet's own
+   768 block already takes every `.gg-title` down, so the picker was the one
+   screen in the garden whose title did not follow the others. */
 if (isNarrow) {
-selectTitle.style("font-size", "28px");
 selectTitle.style("line-height", "1.2");
-selectTitle.style("text-align", "center");
 selectTitle.style("margin", "0 auto 4px auto");
 } else {
 selectTitle.style("margin", "0 0 8px 0");
@@ -5037,14 +5064,13 @@ confirmWrap.style("display", "none");
    the colour step. Every other step leaves the wrap transparent and lets its
    card stand on the scene, and the card carries its own background. */
 
-const confirmCard = createDiv().addClass("gg-card").parent(confirmWrap);
-confirmCard.style("box-sizing", "border-box");
-confirmCard.style("width", isNarrow ? "96vw" : "420px");
-confirmCard.style("max-width", "420px");
-confirmCard.style("padding", "28px 24px");
+/* IT WAS 420 WIDE WITH A 28px TITLE, the narrowest card and the smallest
+   title in a garden whose other five ran 540 and 42. `text-align: center` is
+   the only thing here that is this card's own. */
+const confirmCard = gcard(confirmWrap);
 confirmCard.style("text-align", "center");
 
-createElement("h2", "Your Flower").addClass("gg-title").style("font-size", "28px").style("margin-bottom", "8px").parent(confirmCard);
+createElement("h2", "Your Flower").addClass("gg-title").style("margin-bottom", "8px").parent(confirmCard);
 
 /* The same line the personal garden puts under its heading, species then what
    it stands for, so the meaning is still in front of you at the colour step

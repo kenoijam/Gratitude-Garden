@@ -3366,7 +3366,20 @@ function buildUI() {
      than the phone draws them. The parameter is kept so the call sites do
      not have to change and so this decision is visible at the one place
      that used to implement it. */
-  function gcard(wrap, wide) {
+  /* ═══════════ ONE QUESTION CONTAINER, AND IT IS THE ONLY ONE ═══════════
+     Every card in this flow comes through here. Five of the eight used to
+     copy this body out by hand instead, five lines each, and two of those
+     copies carried `max-width: "460"` with NO UNIT: a unitless non-zero
+     length is invalid CSS and is dropped silently, so the gratitude card and
+     the moments card had no max-width at all and were held in only by the
+     `width` beside it. A helper that is duplicated rather than called is a
+     helper that has already failed; this is the one place a card is decided.
+
+     `wide` IS GONE AND MUST NOT COME BACK AS A DEAD FLAG. The picker passed
+     it and the body ignored it, which is worse than not offering it: the next
+     person passes `true` and gets a 460px card. The picker does not need one
+     anyway, since its eight tiles fall four across inside 404px of content. */
+  function gcard(wrap) {
     const c = createDiv().addClass("gg-card").parent(wrap);
     c.style("max-width", "460px");
     c.style("width", "min(460px, 92vw)");
@@ -3415,14 +3428,21 @@ function buildUI() {
     return createElement("h1", text).addClass("gg-title").parent(d);
   }
 
+  /* THE SIZES ARE THE SCALE'S, NOT NUMBERS. `--gg-t-*` is published on
+     `:root` by `garden-cursor.js`, which loads from the head on every page,
+     and until this pass NOTHING in the project referenced it: the scale was
+     written down and then every size was typed out by hand again. These read
+     it, so the one place that moves a size is the token. The fallback after
+     each comma is what the number already was, for a page that somehow
+     renders before that file has run. */
   function ghead(card, text) {
     return createElement("h3", text).style("text-align", "center")
-      .style("color", "#0f5132").style("font-size", "21px")
+      .style("color", "#0f5132").style("font-size", "var(--gg-t-lg, 21px)")
       .style("font-weight", "600").style("margin", "0 0 16px 0").parent(card);
   }
   function gsub(card, text) {
     return createElement("p", text).style("text-align", "center")
-      .style("color", "#5c8d84").style("font-size", "14px")
+      .style("color", "#5c8d84").style("font-size", "var(--gg-t-sm, 14px)")
       .style("margin", "0 0 18px 0").parent(card);
   }
   /* `.gg-hov` IS WHY THESE LIFT, and without it they were the only buttons in
@@ -3449,8 +3469,13 @@ function buildUI() {
     b.style("color", primary ? "#fff9e3" : "#555");
     b.style("border", "none");
     b.style("border-radius", "var(--gg-r-ctl)");
+    /* ONE CONTROL HEIGHT ACROSS THE PROJECT, `--gg-ctl-h` 46px, as a
+       `min-height` so a wrapped label still grows. A 14px secondary and a
+       16px primary in boxes that fit them exactly came out 6px different in
+       height, which on a Back sitting directly under a Continue is visible. */
     b.style("padding", "12px");
-    b.style("font-size", primary ? "16px" : "14px");
+    b.style("min-height", "var(--gg-ctl-h, 46px)");
+    b.style("font-size", primary ? "var(--gg-t-md, 16px)" : "var(--gg-t-sm, 14px)");
     b.style("font-weight", primary ? "700" : "500");
     b.style("width", "100%");
     b.style("cursor", "pointer");
@@ -3592,7 +3617,7 @@ function buildUI() {
   /* -------------------------------------------------------------- the picker */
   pickWrap = gwrap("pick-wrap");
   gtitle(pickWrap, "Choose your flower");
-  const cardPick = gcard(pickWrap, true);
+  const cardPick = gcard(pickWrap);
   /* NO MEANINGS ON THIS SCREEN, AND THE SUB LINE SAYS WHY. Picking the
      flower first is picking by SHAPE: you are choosing the bloom you want,
      not reading eight definitions and matching one to your day. The meanings
@@ -3875,11 +3900,7 @@ function buildUI() {
   titleDiv.style("margin-top", "-110px");
   createElement("h1", "How did today feel, on the whole?").addClass("gg-title").parent(titleDiv);
 
-  const card1 = createDiv().addClass("gg-card").parent(prompt1Wrap);
-  card1.style("max-width", "460px");
-  card1.style("width", "min(460px, 92vw)");
-  card1.style("box-sizing", "border-box");
-  card1.style("padding", "24px 28px 20px 28px");
+  const card1 = gcard(prompt1Wrap);
   /* "HOW WAS YOUR DAY" LABELS THE WHOLE DAY, which is the overgeneralisation
      Viola names at 26:05 to 27:49: a day is not bad, it is a day with some
      bad moments in it. "On the whole" is small and it is the difference
@@ -4017,11 +4038,7 @@ function buildUI() {
   prompt2Wrap.style("pointer-events", "auto");
 
   gtitle(prompt2Wrap, "What shaped your day?");
-  const card2 = createDiv().addClass("gg-card").parent(prompt2Wrap);
-  card2.style("max-width", "460px");
-  card2.style("width", "min(460px, 92vw)");
-  card2.style("box-sizing", "border-box");
-  card2.style("padding", "24px 28px 20px 28px");
+  const card2 = gcard(prompt2Wrap);
   
   const btnGrid2 = createDiv().parent(card2);
   btnGrid2.style("display", "grid");
@@ -4101,11 +4118,7 @@ function buildUI() {
   prompt3Wrap.style("pointer-events", "auto");
 
   gtitle(prompt3Wrap, "Any moments from today?");
-  const card3 = createDiv().addClass("gg-card").parent(prompt3Wrap);
-  card3.style("max-width", "460");
-  card3.style("width", "min(460px, 92vw)");
-  card3.style("box-sizing", "border-box");
-  card3.style("padding", "24px 28px 20px 28px");
+  const card3 = gcard(prompt3Wrap);
   /* ═══ MOMENTS, NOT THE DAY, out of the expert interview at 26:05 to 27:49.
      Viola's point is about overgeneralisation and it is the sharpest thing
      she said: **"I have a day with three bad moments"**, not a bad day. "I
@@ -4293,11 +4306,7 @@ function buildUI() {
      in DOM order, so a title appended after `cardGlad` would sit UNDER the
      card. Creating it empty keeps the order and moves only the text. */
   const gladTitle = gtitle(prompt4Wrap, "");
-  const cardGlad = createDiv().addClass("gg-card").parent(prompt4Wrap);
-  cardGlad.style("max-width", "460");
-  cardGlad.style("width", "min(460px, 92vw)");
-  cardGlad.style("box-sizing", "border-box");
-  cardGlad.style("padding", "24px 28px 20px 28px");
+  const cardGlad = gcard(prompt4Wrap);
   /* ═══════════════════════════════════════════════════════════════════════
      THE LAST QUESTION ROTATES, AND IT IS ONE CARD RATHER THAN TWO
 
@@ -4456,11 +4465,7 @@ function buildUI() {
   flowerPreviewWrap.style("pointer-events", "auto");
 
   gtitle(flowerPreviewWrap, "Your Flower");
-  const card4 = createDiv().addClass("gg-card").parent(flowerPreviewWrap);
-  card4.style("max-width", "460px");
-  card4.style("width", "min(460px, 92vw)");
-  card4.style("box-sizing", "border-box");
-  card4.style("padding", "24px 28px 20px 28px");
+  const card4 = gcard(flowerPreviewWrap);
   
   const flowerNameDiv = createDiv().id("flower-name").parent(card4);
   flowerNameDiv.style("text-align", "center");

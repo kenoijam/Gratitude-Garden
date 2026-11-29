@@ -32,6 +32,40 @@
    them follows the clock. The three GROUNDS below do that instead. */
 --cream: #fff9e3; --sky: #b7e4e7;
 --teal: #429288; --lightsky: #e1f7f7;
+
+/* ══ ONE BUTTON SHAPE, ONE LABEL SIZE, ONE HEIGHT ══
+   Counted before this pass: nine buttons on this page were 50px pills and
+   `.hero-btn`, the page's most important control, was a 12px rounded
+   rectangle; label sizes ran 0.92rem, 1rem and 1.04rem, which is three
+   values inside twelve percent and so noise rather than a scale; and the
+   vertical padding ran 0.85rem, 0.9rem and 0.95rem. A button is the one
+   element a visitor has to recognise instantly, so it may differ by WEIGHT
+   (filled, outline, link) and never by shape.
+
+   TWO HORIZONTAL PADDINGS, AND THAT PAIR IS A REAL STEP rather than drift:
+   a button standing on the page gets 2.4rem, one inside a card gets 1.8rem,
+   because a card has less room. The vertical is one number, so every button
+   in the project is the same height whatever its width. */
+--btn-r: 50px;
+--btn-pad-y: 0.9rem;
+--btn-pad-x: 2.4rem;
+--btn-pad-x-card: 1.8rem;
+/* 16px AND NOT 1rem, which on this page's 17px root is 17. A button label
+   is a control rather than body copy, so it should not scale with the
+   page's reading size, and 16 is what every button in both gardens now
+   carries (`--gg-t-md`, and the iOS floor besides). One label size across
+   the whole project. */
+--btn-size: 16px;
+--btn-h: 46px;
+/* ONE BORDER WIDTH, AND IT IS WHAT MAKES THEM ONE HEIGHT. Measured at 1024:
+   a filled button with `border: none` came out 49 tall, the hero's 1.5px
+   bordered one 52 and `.btn-outline`'s 2.5px one 54, on identical padding.
+   Border is part of a box's height, so matching the padding is not enough.
+   Every button in the family now carries 1.5px and differs only in its
+   COLOUR, which on a filled button is its own background and so invisible.
+   1.5 is also the project's own line weight: the garden tiles, the corner
+   icons and every stroked icon are drawn at it. */
+--btn-border: 1.5px;
 --yellow: #fbe484; --darkteal: #1d6466; --white: #ffffff;
 /* ══════════════ THE THREE SECTION GROUNDS FOLLOW THE CLOCK (v2 ONLY)
    Every section's background and every curve is painted from one of these,
@@ -488,14 +522,14 @@ body { padding-left: 0 !important; }
 }
 
 /* ── BUTTONS ── */
-.btn-primary { background: var(--darkteal); color: var(--cream); padding: 0.9rem 2.4rem; border-radius: 50px; font-family: Arial,Helvetica,sans-serif; font-size: 1rem; font-weight: 700; text-decoration: none; border: none; cursor: pointer; transition: background 0.3s,transform 0.2s,box-shadow 0.3s; box-shadow: 0 4px 16px rgba(29,100,102,0.28); display: inline-flex; align-items: center; justify-content: center; }
+.btn-primary { background: var(--darkteal); color: var(--cream); padding: var(--btn-pad-y) var(--btn-pad-x); min-height: var(--btn-h); border-radius: var(--btn-r); font-family: Arial,Helvetica,sans-serif; font-size: var(--btn-size); font-weight: 700; text-decoration: none; border: var(--btn-border) solid var(--darkteal); cursor: pointer; transition: background 0.3s,transform 0.2s,box-shadow 0.3s; box-shadow: 0 4px 16px rgba(29,100,102,0.28); display: inline-flex; align-items: center; justify-content: center; }
 /* THE HOVER WAS `--teal` AND IT FAILED AA. Cream on `#429288` measures
    3.49 against the 4.5 a 16px button label needs, so this page's ONE filled
    button became unreadable the moment a pointer touched it. `#257e78` is a
    visible lift from `--darkteal` and measures 4.59. Found while fixing the
    gardens' primary, which had the same fault far worse at 1.80. */
-.btn-primary:hover { background: #257e78; transform: translateY(-2px); color: var(--cream); }
-.btn-outline { background: transparent; color: var(--darkteal); padding: 0.9rem 2.4rem; border-radius: 50px; font-family: Arial,Helvetica,sans-serif; font-size: 1rem; font-weight: 700; text-decoration: none; border: 2.5px solid var(--darkteal); cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; justify-content: center; }
+.btn-primary:hover { background: #257e78; border-color: #257e78; transform: translateY(-2px); color: var(--cream); }
+.btn-outline { background: transparent; color: var(--darkteal); padding: var(--btn-pad-y) var(--btn-pad-x); min-height: var(--btn-h); border-radius: var(--btn-r); font-family: Arial,Helvetica,sans-serif; font-size: var(--btn-size); font-weight: 700; text-decoration: none; border: var(--btn-border) solid var(--darkteal); cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; justify-content: center; }
 .btn-outline:hover { background: var(--darkteal); color: var(--cream); transform: translateY(-2px); }
 
 /* ── SECTIONS ── */
@@ -893,13 +927,14 @@ section { padding: 5rem 5rem; }
 .btn-card-light {
   background: var(--cream);
   color: var(--darkteal);
-  padding: 0.85rem 1.8rem;
-  border-radius: 50px;
+  padding: var(--btn-pad-y) var(--btn-pad-x-card);
+  min-height: var(--btn-h);
+  border-radius: var(--btn-r);
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 0.92rem;
+  font-size: var(--btn-size);
   font-weight: 700;
   text-decoration: none;
-  border: none;
+  border: var(--btn-border) solid var(--cream);
   cursor: pointer;
   width: fit-content;
   display: inline-block;
@@ -911,13 +946,14 @@ section { padding: 5rem 5rem; }
 .btn-card-dark {
   background: var(--darkteal);
   color: var(--cream);
-  padding: 0.85rem 1.8rem;
-  border-radius: 50px;
+  padding: var(--btn-pad-y) var(--btn-pad-x-card);
+  min-height: var(--btn-h);
+  border-radius: var(--btn-r);
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 0.92rem;
+  font-size: var(--btn-size);
   font-weight: 700;
   text-decoration: none;
-  border: none;
+  border: var(--btn-border) solid var(--darkteal);
   cursor: pointer;
   width: fit-content;
   display: inline-block;
@@ -1209,10 +1245,27 @@ canvas.flower-canvas { position: absolute; top: 0; left: 0; width: 100%; height:
   letter-spacing: 0.02em; color: var(--ink, #2f6260);
   text-decoration: underline; text-decoration-thickness: 1px;
   text-underline-offset: 4px; text-decoration-color: currentColor;
-  transition: color .2s ease;
+  transition: color .2s ease, transform .18s ease,
+              text-decoration-thickness .18s ease, text-underline-offset .18s ease;
 }
-.cta-link:hover { color: var(--darkteal, #1d6466); }
-@media (hover: none) { .cta-link:hover { color: var(--ink, #2f6260); } }
+/* THE SAME HOVER AS `.hero-link`, because it is the same control: the quiet
+   link beside the one loud button, at the top of the page and at the bottom.
+   This one answered with a colour alone while the hero's lifted and thickened
+   its underline, so the page's opening pair and its closing pair behaved
+   differently. Neither hover touches the ink, which on both is MEASURED
+   against its own ground rather than chosen. */
+.cta-link:hover {
+  color: var(--darkteal, #1d6466);
+  transform: translateY(-2px);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+@media (hover: none) {
+  .cta-link:hover {
+    color: var(--ink, #2f6260); transform: none;
+    text-decoration-thickness: 1px; text-underline-offset: 4px;
+  }
+}
 /* The border does more work now than it did on cream. White on pale blue is
    1.14:1, so the card's own fill cannot draw its edge; `--sky` against that
    ground is 1.14 as well and drew nothing. This is the hairline the bouquet
@@ -3035,12 +3088,18 @@ html[data-ink] .hero-today-line, html[data-ink] .hero-today-tag { color: var(--d
 html[data-ink] .hero-today-tag { opacity: 0.85; }
 
 .hero-btn {
-  display: block; text-decoration: none; border-radius: 12px;
-  padding: 0.95rem 1.2rem; position: relative;
+  display: block; text-decoration: none; border-radius: var(--btn-r);
+  padding: var(--btn-pad-y) var(--btn-pad-x); min-height: var(--btn-h);
+  box-sizing: border-box; position: relative;
+  /* ITS OWN SIZE AS WELL AS ITS LABEL'S, or the element's line box is struck
+     from the inherited 17px root while the label span inside it is 16, and
+     the button comes out 53 tall against every other button's 49. Measured
+     both ways. */
+  font-size: var(--btn-size);
   font-family: Arial, Helvetica, sans-serif;
   transition: transform .18s ease, box-shadow .18s ease, background .25s ease;
 }
-.hero-btn-label { font-size: 1.04rem; letter-spacing: 0.03em; }
+.hero-btn-label { font-size: var(--btn-size); letter-spacing: 0.03em; }
 /* QUIET ABOVE, LOUD BELOW, which is the order this project argues for
    everywhere else: private first, and public by choice. */
 .hero-btn-quiet {
@@ -3157,8 +3216,10 @@ html[data-dark="1"] .hero-ghost { background: rgba(15,59,64,0.45); color: var(--
     max-width: 100%; margin-top: 2.2rem; gap: 0.6rem;
     padding: 0 1.4rem; box-sizing: border-box;
   }
-  .hero-btn { padding: 0.85rem 1rem; }
-  .hero-btn-label { font-size: 0.98rem; }
+  /* A phone keeps the one vertical padding and the one label size, and
+     takes the card button's narrower horizontal, since `.hero-actions`
+     already gives up 1.4rem of gutter a side there. */
+  .hero-btn { padding: var(--btn-pad-y) var(--btn-pad-x-card); }
   .hero-today-line { font-size: 0.98rem; }
   .gg-sheet-panel { width: 88vw; padding: 70px 1.5rem 1.5rem; }
 }

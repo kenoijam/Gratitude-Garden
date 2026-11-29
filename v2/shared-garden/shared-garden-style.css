@@ -54,10 +54,12 @@ body {
   background: var(--gg-surface);
   border: 1px solid #e6efed;
   border-radius: var(--gg-r-card);
-  /* 34 at the top, not 20. A 40px title needs room above it or it reads as
-     sitting on the card's edge. The flower grid and the colour step set their
-     own padding inline and keep it. */
-  padding: 34px 28px 26px;
+  /* 24 AT THE TOP NOW, NOT 34, AND THE REASON FOR 34 HAS GONE WITH THE 42px
+     TITLE. It was written so a 40px title would not sit on the card's edge;
+     at 34 the personal garden's own `24px 28px 20px 28px` is the right box,
+     and every card here goes through `gcard` to get it. The flower grid sets
+     its own padding inline and keeps it. */
+  padding: 24px 28px 20px 28px;
   box-shadow: 0 8px 28px rgba(0,0,0,0.06);
 }
 
@@ -90,7 +92,12 @@ input[type="text"]:focus {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  /* NO PADDING, AND THAT IS WHY THE GUTTER COMES FROM ONE PLACE. Three of
+     this garden's six wraps carried 16px here and three carried none, so on
+     a phone the same card measured 367 wide inside the bare wraps and 358
+     inside these: two gutters, from two different elements, for one kind of
+     screen. The card's own `min(94vw, 460px)` is the gutter now, which is
+     the rule the other three already lived by. */
   z-index: 100;          /* overlays in front of the garden */
   pointer-events: auto;
 }
@@ -118,7 +125,23 @@ input[type="text"]:focus {
    presence from the RATIO instead. The hero runs about 3.4; these were 1.73 and
    2.22, which is why they read flat. */
   font-family: 'Fraunces', 'Georgia', serif;
-  font-size: 42px;
+  /* ══ 34, NOT 42, AND IT IS THE PERSONAL GARDEN'S OWN NUMBER ══
+     Measured at 1024 before this pass: five of this garden's six card titles
+     rendered at 42 and the sixth at 28, inside cards of 540, 640 and 420,
+     while the personal garden asked the very same kind of question at 34
+     above a card of 460. The two gardens open on the same KIND of screen and
+     were two different objects, which is what the fork and the where screen
+     were already rebuilt once to stop.
+
+     THE PLACEMENT STILL DIFFERS AND THAT IS THE AUTHOR'S DECISION: every
+     title in THIS garden sits inside its card and every title in the
+     personal one stands above it. That is now the ONLY axis the two
+     disagree on, which is the whole point of the number moving.
+
+     IT ALSO FIXES THE RATIO. 42 over the sub's 16 is 2.63 and 34 over 14 is
+     2.43, which is the interval `.gg-title` and `.gg-sub` are recorded as
+     wanting, and the one the personal garden already runs at. */
+  font-size: var(--gg-t-2xl, 34px);
   /* 600, a real semibold. This was the weight originally wanted and it was
      not available while Georgia was the fallback, since Georgia renders
      600 identically to 700. Fraunces has a variable axis, so it is now a
@@ -131,7 +154,11 @@ input[type="text"]:focus {
   margin: 0 0 10px;
 }
 .gg-sub {
-  font-size: 16px;
+  /* 14, the scale's body step, which is what the personal garden's own
+     `gsub` has always written. 16 here was the only sub in the project at
+     that size. The 768 block still raises it to 15 on a phone, which is
+     deliberate and unchanged. */
+  font-size: var(--gg-t-sm, 14px);
   line-height: 1.5;
   text-align: center;
   color: #2c7a7b;
@@ -166,12 +193,20 @@ input[type="text"]:focus {
    hardly separated from the thing it sat on. `#1d6466` with `#fff9e3` is the
    landing page's own `.btn-primary`, and it measures **6.49** for the label
    and 6.62 as a shape. The same action is now one colour across the site. */
+  /* ONE BUTTON LABEL SIZE IN THE PROJECT, `--gg-t-md` 16px, and ONE CONTROL
+     HEIGHT, `--gg-ctl-h` 46px. This was 18 while the personal garden's own
+     `gbtn` wrote 16 inline, so the same forward action, Continue, was two
+     sizes depending on which garden you were standing in and which of the
+     two helpers happened to build it. 16 is also the iOS floor, so it is the
+     one size here that can never go down. The 768 block still takes buttons
+     up to 18 at 52px tall, which is a touch target rather than drift. */
 .gg-btn {
   background: #1d6466;
   color: #fff9e3;
   padding: 14px 18px;
   border-radius: var(--gg-r-ctl);
-  font-size: 18px;
+  font-size: var(--gg-t-md, 16px);
+  min-height: var(--gg-ctl-h, 46px);
   /* 700, matching every other button on the site. The landing page's buttons
      are bold and these were weight 400, which made the gardens' primary action
      read as the softest button anywhere in the project. */
@@ -198,7 +233,8 @@ input[type="text"]:focus {
   cursor: pointer;
   width: 100%;
   margin-top: 12px;
-  font-size: 18px;
+  font-size: var(--gg-t-md, 16px);
+  min-height: var(--gg-ctl-h, 46px);
   pointer-events: auto;
 }
 /* Species grid */
