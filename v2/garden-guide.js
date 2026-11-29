@@ -441,7 +441,7 @@
 
     "#gg-guide[data-stage='1']{align-items:center;flex-direction:column-reverse;}",
     "#gg-guide[data-stage='1'] .gg-g-say{max-width:330px;text-align:center;",
-    "padding:14px 30px 14px 30px;font-size:14.5px;}",
+    "padding:14px 30px 14px 30px;font-size:var(--gg-t-sm, 14px);}",
     /* THE NOTCH MOVES TO THE TOP WITH THE BUBBLE. It points UP at the figure
        now, and it is centred, so it meets the head rather than the air beside
        it, which is the fault the landing band's own gardener bubble records. */
@@ -476,7 +476,7 @@
     ".gg-g-say{pointer-events:auto;position:relative;max-width:260px;",
     "background:#fffdf7;border-radius:var(--gg-r-ctl);padding:12px 32px 12px 14px;",
     "box-shadow:0 10px 30px rgba(29,100,102,0.16);",
-    "font-family:Arial,Helvetica,sans-serif;font-size:13.5px;line-height:1.5;",
+    "font-family:Arial,Helvetica,sans-serif;font-size:var(--gg-t-sm, 14px);line-height:1.5;",
     "color:#2f6260;opacity:0;transform:translateY(6px);",
     "transition:opacity .34s ease,transform .34s ease;}",
     ".gg-g-say[data-on='1']{opacity:1;transform:translateY(0);}",
@@ -495,17 +495,21 @@
     ".gg-g-nav{display:none;gap:10px;align-items:center;margin-top:10px;}",
     "#gg-guide[data-tour] .gg-g-nav{display:flex;}",
     ".gg-g-next{border:none;background:#1d6466;color:#fff9e3;border-radius:var(--gg-r-pill);",
-    "padding:7px 16px;font-family:Arial,Helvetica,sans-serif;font-size:12.5px;",
+    "padding:7px 16px;font-family:Arial,Helvetica,sans-serif;font-size:var(--gg-t-xs, 12px);",
     "font-weight:700;cursor:pointer;transition:transform .15s,filter .15s;}",
     ".gg-g-next:hover{transform:scale(1.04);filter:brightness(1.12);}",
     ".gg-g-skip{border:none;background:none;color:#5c8d84;padding:4px 2px;",
-    "font-family:Arial,Helvetica,sans-serif;font-size:12px;cursor:pointer;",
+    "font-family:Arial,Helvetica,sans-serif;font-size:var(--gg-t-xs, 12px);cursor:pointer;",
     "text-decoration:underline;}",
     ".gg-g-skip:hover{color:#1d6466;}",
-    ".gg-g-step{margin-left:auto;font-size:11.5px;color:#9ab8b2;}",
+    ".gg-g-step{margin-left:auto;font-size:var(--gg-t-xs, 12px);color:#9ab8b2;}",
     "@media (hover:none){.gg-g-next:hover{transform:none;}}",
 
     ".gg-g-x{position:absolute;top:6px;right:6px;width:22px;height:22px;",
+    /* THE CROSS IS A GLYPH, NOT TYPE, so it is deliberately not on the
+   `--gg-t-*` scale: its size is how big the x should be drawn inside a
+   22px circle, which has nothing to do with how big words are. Same in
+   `garden-letter.js` and the shared sketch. */
     "border:none;background:none;padding:0;color:#8fb6b0;font-size:15px;",
     "line-height:1;border-radius:50%;}",
     ".gg-g-x:hover{color:#1d6466;background:#eef7f4;}",
@@ -591,7 +595,7 @@
     "#gg-guide .gg-g-say{padding:10px 30px 10px 12px !important;}",
     "#gg-guide .gg-g-say::after{right:26px !important;left:auto !important;}",
     "#gg-guide .gg-g-x{right:6px !important;left:auto !important;}",
-    ".gg-g-say{max-width:min(72vw,240px);font-size:12.5px;}",
+    ".gg-g-say{max-width:min(72vw,240px);font-size:var(--gg-t-xs, 12px);}",
     /* THE STAGE HAS TO BEAT THE PIN ABOVE, AND IT WINS ON SPECIFICITY RATHER
        THAN ON ORDER. Both carry `!important`, so the later rule does NOT
        automatically win; `#gg-guide[data-stage='1']` is one id and one
@@ -605,7 +609,7 @@
     "#gg-guide[data-stage='1'] .gg-g-say::after{bottom:auto !important;top:-5px;}",
     "#gg-guide[data-stage='1'] .gg-g-heart{bottom:auto;top:6px;}",
     "#gg-guide[data-stage='1'] .gg-g-say{max-width:min(86vw,300px) !important;",
-    "padding:12px 26px !important;font-size:13.5px;}",
+    "padding:12px 26px !important;font-size:var(--gg-t-sm, 14px);}",
     "#gg-guide[data-stage='1'] .gg-g-say::after{right:auto !important;left:50% !important;",
     "margin-left:-6px;}",
     "#gg-guide[data-stage='1'] .gg-g-heart{right:auto;left:50%;margin-left:-10px;bottom:92px;}}",
@@ -1604,15 +1608,15 @@
       "#gg-meet[data-show='1'] .gmeet-card{transform:none;}" +
       ".gmeet-fig{width:150px;height:150px;margin:0 auto 6px;cursor:pointer;}" +
       ".gmeet-name{font-family:'Fraunces',Georgia,serif;font-weight:600;" +
-      "font-variation-settings:'SOFT' 50,'WONK' 0;font-size:26px;color:#1d6466;" +
+      "font-variation-settings:'SOFT' 50,'WONK' 0;font-size:var(--gg-t-xl, 26px);color:#1d6466;" +
       "margin:0 0 12px;}" +
-      ".gmeet-body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.72;" +
+      ".gmeet-body{font-family:Arial,Helvetica,sans-serif;font-size:var(--gg-t-sm, 14px);line-height:1.72;" +
       "color:#2f6260;margin:0 0 20px;}" +
-      ".gmeet-go{font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;" +
+      ".gmeet-go{font-family:Arial,Helvetica,sans-serif;font-size:var(--gg-t-sm, 14px);font-weight:700;" +
       "border:none;border-radius:var(--gg-r-pill);padding:11px 22px;min-height:44px;" +
       "background:#1d6466;color:#fff9e3;cursor:pointer;}" +
       ".gmeet-x{position:absolute;top:10px;right:12px;width:30px;height:30px;" +
-      "border:none;background:none;color:#7aa6a2;font-size:20px;line-height:1;" +
+      "border:none;background:none;color:#7aa6a2;font-size:var(--gg-t-lg, 21px);line-height:1;" +
       "cursor:pointer;border-radius:50%;}" +
       "@media (prefers-reduced-motion:reduce){#gg-meet,.gmeet-card{transition:none;}}";
     document.head.appendChild(st);

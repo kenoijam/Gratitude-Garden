@@ -234,6 +234,92 @@ mine.** It is recorded here so it is not discovered during a viva.
   on a phone**, every title one size, every sub 14, every button
   16px/46px-min, and no page scrolls sideways.
 
+### AND THEN THE SMALL SIZES, WHICH WERE MOST OF THEM
+
+The pass above left "13px back links, 12.5px chips and the 13.5px identity
+row" for a separate round. This is that round, and it went wider than the
+sketches because the same drift was in the stylesheets and in every shared
+module.
+
+- **MEASURED AFTER, BY READING EVERY RENDERED ELEMENT rather than the
+  source**: the personal garden reports **12, 14, 16, 21, 26, 34** and the
+  shared garden **12, 14, 16, 21, 34**, with **one** element off the scale
+  on each, which is the close cross and is deliberate. Before: eighteen.
+- **THE MAP, and it is the whole of the judgement**: 10.5, 11, 11.5, 12 and
+  12.5 go to `--gg-t-xs`; 13, 13.5, 14, 14.5 and 15 to `--gg-t-sm`; 16, 17
+  and 18 to `--gg-t-md`; 20 and 22 to `--gg-t-lg`. Most of the small ones
+  move UP a hair, which is the right direction for a thirty minute session
+  read off somebody else's laptop.
+- **A GLYPH IS NOT TYPE.** The close crosses (`.gg-g-x` 15, `.gl-x` 19) and
+  the circle chip's `x` are left alone and the reason is written beside
+  them: their size is how big an x should be drawn inside a 22px circle,
+  which has nothing to do with how big words are. **Do not put them on the
+  scale.**
+- **EIGHT BUTTONS IN THE PERSONAL GARDEN WERE HAND COPIES OF `gbtn`**, and
+  routing them through it fixed four things at once rather than one. They
+  were `padding: 14px` at 15px where the helper writes 12px at 16; they
+  carried no `.gg-hov`, so the four Continues and Plant answered a pointer
+  with nothing; the three Backs were `#666` on `#e0e0e0`, which is **4.34**
+  against the 4.5 a 14px label needs, where `gbtn`'s own `#555` is 5.82; and
+  `backBtn2` wrote through `.elt.style` with a hard-coded `12px` radius,
+  the token's value spelled out, so it was the one Back that would not have
+  followed if `--gg-r-ctl` ever moved.
+- **A BUTTON IS A PILL AND A FIELD IS NOT, AT EVERY WIDTH.** `.gg-btn` and
+  `.gg-back` were `--gg-r-ctl` 12 on a laptop while the 768 block forced
+  `--gg-r-pill` with `!important`: one control, two shapes, decided by the
+  window. Every button in the project is round-ended now and **shape
+  encodes role**, so a field, a tile and a day cell keep the 12px corner and
+  you can tell what a thing does before you read it. `--gg-r-sm` 8 went off
+  the two option grids and off the identity row for the same reason: it is a
+  badge or a swatch, not something you pick.
+- **THE LETTER'S "Come in" WAS FAILING AA, AND IT IS THE FIRST BUTTON ANYBODY
+  EVER PRESSES HERE.** `#26a69a` with `#fffdf7` measures **2.94**. It is
+  `#1d6466` with `#fff9e3` at 6.49, hover `#257e78` at 4.59, which is what
+  `.btn-primary`, `.gg-btn`, `.ga-btn` and `.gs-btn` all carry. **That is a
+  fifth teal removed**, after the four this file already records.
+- **SIX DEAD RULES DELETED FROM THE TWO 768 BLOCKS.** `.gg-btn`, `.gg-back`,
+  `#tips-card h3`, `#tips-card li`, `.gg-title` and `.gg-sub` were each set
+  twice inside the SAME media block, the second time with `!important`, so
+  the first set could never fire. Six of the eighteen sizes the gardens were
+  counted as having were never once on screen. **A rule that cannot fire is
+  worse than no rule**, because the next person edits it and nothing moves.
+- **`.gg-sub` WAS 16 IN THE STYLESHEET AND 14 IN `gsub`**, so a sub built by
+  `createP(...).addClass("gg-sub")` came out two steps larger than one built
+  by the helper on the very next card. Both are 14. Two cards also wrote
+  `font-size: 13px` over the class; those inline overrides are gone rather
+  than retuned, so there is one place a sub's size is decided.
+- **THE PICKER'S MEANING LINE HAD THREE VALUES FOR ONE LINE OF TEXT**: 9 on a
+  phone and 11 on a laptop in the sketch, with the stylesheet forcing 11.5
+  over both, so the one that painted was in neither branch. It is
+  `--gg-t-xs`; measured after, the eight tiles are 84 tall at 1024 and 78 at
+  390 with nothing overflowing.
+- **THE GARDEN'S OWN NAME IS 26, NOT 28**, which is `--gg-t-xl` and the
+  figure this file already claimed while the code said otherwise. Its note
+  is derived at a ratio rather than fixed, so the two shrink together when
+  `fitTitle` narrows the title; that ratio went **0.46 to 0.54** so the note
+  lands on `--gg-t-sm` 14, which is what the shared garden's own daily note
+  is. The pair's interval goes 2.15 to 1.86 and still reads as a step, since
+  the title is Fraunces semibold and the note is Arial.
+- **THE SIGN IN GATE WAS A WHOLE OFF-SCALE FAMILY IN `rem`**: 0.74, 0.75,
+  0.78, 0.8, 0.82, 0.83 and 0.95. It is the FIRST screen of the personal
+  garden in testing, and its input was 0.95rem, which is 15.2px and under
+  the iOS zoom floor; the blanket 16px rule at the end of the file was all
+  that stood between it and a page that zooms in and never zooms out.
+  Measured after: the card reports 12, 14, 16 and 26 and nothing else.
+- **THE SHARED MODULES WERE SWEPT TOO**, since they draw on every page:
+  `garden-account.js`, `garden-guide.js`, `garden-journal.js`,
+  `garden-music.js`, `garden-letter.js`, `garden-cursor.js` and
+  `shared-garden-social.js`. **Zero px literals left in any of them** bar the
+  two glyphs. The history book, the account panel and the letter were each
+  re-measured open: no overflow, and the book's weekday heads went 10.5 to
+  12 and still fit seven across.
+- **THE LANDING PAGE'S OWN SIZES ARE STILL ITS OWN, and that is correct
+  rather than missed.** It reports 28 distinct sizes at 390, because its
+  scale is `rem` and `vw` clamps that are measured and recorded elsewhere in
+  this file. Only its BUTTONS were brought onto the project's scale. Forcing
+  a 460px garden card's steps onto an 820px landing card is the
+  one-size-for-everything fault the skill names.
+
 ### WHAT WAS DELIBERATELY NOT SWEPT
 
 - **THE LANDING PAGE'S OWN RADII AND TYPE.** Its `.cta-inner` is an 820px

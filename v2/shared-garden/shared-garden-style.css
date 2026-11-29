@@ -200,11 +200,19 @@ input[type="text"]:focus {
      two helpers happened to build it. 16 is also the iOS floor, so it is the
      one size here that can never go down. The 768 block still takes buttons
      up to 18 at 52px tall, which is a touch target rather than drift. */
+/* ══ A BUTTON IS A PILL AND A FIELD IS NOT, AT EVERY WIDTH ══
+   These were `--gg-r-ctl` 12px on a laptop while the 768 block forced
+   `--gg-r-pill` with `!important`, so the same button was a rounded
+   rectangle on a desktop and a pill on a phone: one control, two shapes,
+   decided by the window. Every button on the landing page is a pill, so
+   that is the shape the project has, and SHAPE NOW ENCODES ROLE: a button
+   is round-ended, a field and a tile keep the 12px `--gg-r-ctl`, so you can
+   tell what a thing does from its corners before you read it. */
 .gg-btn {
   background: #1d6466;
   color: #fff9e3;
   padding: 14px 18px;
-  border-radius: var(--gg-r-ctl);
+  border-radius: var(--gg-r-pill);
   font-size: var(--gg-t-md, 16px);
   min-height: var(--gg-ctl-h, 46px);
   /* 700, matching every other button on the site. The landing page's buttons
@@ -229,7 +237,7 @@ input[type="text"]:focus {
   color: #654321;
   border: none;
   padding: 12px 14px;
-  border-radius: var(--gg-r-ctl);
+  border-radius: var(--gg-r-pill);
   cursor: pointer;
   width: 100%;
   margin-top: 12px;
@@ -311,7 +319,7 @@ input[type="text"]:focus {
 #tips-card h3 {
   margin: 0 0 6px 0;
   font-family: 'Fraunces', 'Georgia', serif;
-  font-size: 21px;
+  font-size: var(--gg-t-lg, 21px);
   font-weight: 600;
   font-variation-settings: 'SOFT' 50, 'WONK' 0;
   color: #0f5132;
@@ -325,7 +333,7 @@ input[type="text"]:focus {
 
 #tips-card li {
   margin-bottom: 4px;
-  font-size: 14px;
+  font-size: var(--gg-t-sm, 14px);
   color: #2f6f57;
 }
 
@@ -486,7 +494,7 @@ input[type="text"]:focus {
 
   /* reduce text size for flower names */
   .gg-tile p {
-    font-size: 15px;
+    font-size: var(--gg-t-sm, 14px);
   }
 
   .gg-tile {
@@ -517,19 +525,20 @@ input[type="text"]:focus {
   bottom: 20px;              /* lower it closer to the bottom */
 
 }
-  #tips-card h3 {
-  font-size: 14px;
-}
-  #tips-card li {
-  font-size: 12px;
-  }
-
-.gg-title { font-size: 32px; }
-  .gg-sub { font-size: 15px; line-height: 1.5; }
-  .gg-btn { font-size: 18px; padding: 16px 20px; min-height: 52px; }
-  .gg-back { font-size: 18px; padding: 16px; min-height: 48px; }
+  /* ══ FOUR MORE DEAD RULES, DELETED ══
+     Every one of these is set again further down this SAME 768 block, most
+     of them with `!important`, so none of the four could ever fire:
+     `#tips-card h3` and `li` are re-set in the tips block, `.gg-title` by
+     `.gg-card h2, .gg-card h3, .gg-title` and `.gg-sub` by
+     `.gg-sub, .gg-card p`. They were four of the eighteen sizes this garden
+     was counted as having, and not one of them was ever on screen. */
+  /* THESE TWO ARE DELETED AND THAT IS NOT A LOSS: a second `.gg-btn,
+     .gg-back` rule further down this same 768 block sets 16px, 13px 20px
+     and a 46px min-height WITH `!important`, so the 18px and the 52px here
+     could never once have applied. A rule that cannot fire is a trap, since
+     the next person edits it and nothing moves. */
   .gg-card { padding: 28px 22px; }
-  textarea, input[type="text"] { font-size: 16px; min-height: 48px; }
+  textarea, input[type="text"] { font-size: var(--gg-t-md, 16px); min-height: 48px; }
 }
 /* Card headings match the landing page's, so a garden does not read as a
    different website from the page that introduces it. The sketches build these
@@ -574,39 +583,39 @@ input[type="text"]:focus {
      ratio of 1.8; at the sizes a phone was getting it had fallen to about
      1.2 and the question read as a label. */
   .gg-card h2, .gg-card h3, .gg-title {
-    font-size: 25px !important;
+    font-size: var(--gg-t-xl, 26px) !important;
     line-height: 1.16 !important;
     margin-bottom: 10px !important;
   }
-  .gg-sub, .gg-card p { font-size: 15px !important; line-height: 1.5 !important; }
+  .gg-sub, .gg-card p { font-size: var(--gg-t-sm, 14px) !important; line-height: 1.5 !important; }
 
   /* Controls at a thumb's size. 44px is the smallest target anybody should
      have to hit on a touch screen, and the buttons were coming out at 34. */
   .gg-btn, .gg-back {
-    font-size: 16px !important;
+    font-size: var(--gg-t-md, 16px) !important;
     padding: 13px 20px !important;
     min-height: 46px !important;
     border-radius: var(--gg-r-pill) !important;
   }
   .gg-card input[type="text"], .gg-card textarea {
-    font-size: 16px !important;   /* under 16 and iOS zooms the page on focus */
+    font-size: var(--gg-t-md, 16px) !important;   /* under 16 and iOS zooms the page on focus */
     padding: 12px 14px !important;
   }
 
   /* The picker. Two columns of a real size rather than four cramped ones. */
   .gg-grid { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
   .gg-tile { padding: 12px 8px 14px !important; min-height: 150px !important; }
-  .gg-tile p { font-size: 14px !important; line-height: 1.35 !important; }
+  .gg-tile p { font-size: var(--gg-t-sm, 14px) !important; line-height: 1.35 !important; }
   .preview-holder { width: 120px !important; height: 86px !important; }
 
   /* The tips card, which folds on a phone: see garden-cursor.js. Its heading
      is the tap target, so it cannot be 13px. */
   #tips-card { max-width: min(92vw, 340px) !important; }
-  #tips-card h3 { font-size: 17px !important; padding: 4px 0 !important; }
-  #tips-card li { font-size: 13.5px !important; line-height: 1.5 !important; }
+  #tips-card h3 { font-size: var(--gg-t-md, 16px) !important; padding: 4px 0 !important; }
+  #tips-card li { font-size: var(--gg-t-sm, 14px) !important; line-height: 1.5 !important; }
 
   /* The line that says the day is done. */
-  #daily-note { font-size: 14px !important; }
+  #daily-note { font-size: var(--gg-t-sm, 14px) !important; }
 
   /* THE TITLE STARTS BELOW THE ICON ROW. Both are positioned from the top of
      the same screen: the four round controls sit at top 16 and are 34 tall,
@@ -651,7 +660,7 @@ input[type="text"]:focus {
   input[type="text"]:not(#gg-name), input[type="email"], input[type="password"],
   input[type="search"], input[type="number"], input[type="tel"],
   input[type="date"], textarea, select {
-    font-size: 16px !important;
+    font-size: var(--gg-t-md, 16px) !important;
   }
 }
 
@@ -739,27 +748,30 @@ button, a, [role="button"], summary, input[type="range"], label[for] {
 }
 #select-wrap .gg-tile > span:not(.gg-tile-meaning) {
   grid-row: 1 !important; align-self: end !important;
-  font-size: 14px !important; line-height: 1.2 !important;
+  font-size: var(--gg-t-sm, 14px) !important; line-height: 1.2 !important;
   white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
 }
 #select-wrap .gg-tile > .gg-tile-meaning {
   grid-row: 2 !important; align-self: start !important;
-  font-size: 11.5px !important; line-height: 1.3 !important; color: #2f6260 !important;
+  font-size: var(--gg-t-xs, 12px) !important; line-height: 1.3 !important; color: #2f6260 !important;
 }
 
 #select-name { margin: 6px 0 10px; text-align: left; }
 #select-name[hidden] { display: none !important; }
 #select-name label {
   display: block; margin: 0 0 6px;
-  font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; color: #1d6466;
+  font-family: Arial, Helvetica, sans-serif; font-size: var(--gg-t-xs, 12px); font-weight: 700; color: #1d6466;
 }
 #select-name textarea { resize: none !important; overflow: hidden !important; }
 
 @media (max-width: 768px) {
   #select-wrap .gg-card { padding: 22px 16px 18px !important; }
   #select-wrap .gg-tile { height: 64px !important; padding: 5px 8px 5px 5px !important; column-gap: 6px !important; }
-  #select-wrap .gg-tile > span:not(.gg-tile-meaning) { font-size: 13.5px !important; }
-  #select-wrap .gg-tile > .gg-tile-meaning { font-size: 11px !important; }
+  /* THE SCALE ON A PHONE TOO. The name was 13.5 and the meaning 11, so the
+     picker was the one screen whose two lines sat off it at both widths;
+     measured, the tiles are 78 tall either way and nothing overflows. */
+  #select-wrap .gg-tile > span:not(.gg-tile-meaning) { font-size: var(--gg-t-sm, 14px) !important; }
+  #select-wrap .gg-tile > .gg-tile-meaning { font-size: var(--gg-t-xs, 12px) !important; }
   #select-wrap .gg-sub { margin: 2px 0 12px !important; }
 }
 

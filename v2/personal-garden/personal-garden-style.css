@@ -114,7 +114,7 @@ input[type="text"]:focus {
      longest ("How did today feel, on the whole?") is 663px at 42 and 537 at
      34, so 34 keeps it on one line on a laptop. The garden's own name uses
      this slot too and `fitTitle` shrinks that to fit, so it is unaffected. */
-  font-size: 34px;
+  font-size: var(--gg-t-2xl, 34px);
   /* 600, a real semibold. This was the weight originally wanted and it was
      not available while Georgia was the fallback, since Georgia renders
      600 identically to 700. Fraunces has a variable axis, so it is now a
@@ -125,7 +125,12 @@ input[type="text"]:focus {
   color: #0f5132;
 }
 .gg-sub {
-  font-size: 16px;
+  /* 14, the scale's body step, and the same value `gsub` has always written
+     inline. At 16 the class and the helper disagreed, so a sub built by
+     `createP(...).addClass("gg-sub")` came out two steps larger than one
+     built by `gsub` on the very next card. The shared garden's copy carried
+     the identical fault and moved with it. */
+  font-size: var(--gg-t-sm, 14px);
   text-align: center;
   color: #2c7a7b;
 }
@@ -146,11 +151,19 @@ input[type="text"]:focus {
      two helpers happened to build it. 16 is also the iOS floor, so it is the
      one size here that can never go down. The 768 block still takes buttons
      up to 18 at 52px tall, which is a touch target rather than drift. */
+/* ══ A BUTTON IS A PILL AND A FIELD IS NOT, AT EVERY WIDTH ══
+   These were `--gg-r-ctl` 12px on a laptop while the 768 block forced
+   `--gg-r-pill` with `!important`, so the same button was a rounded
+   rectangle on a desktop and a pill on a phone: one control, two shapes,
+   decided by the window. Every button on the landing page is a pill, so
+   that is the shape the project has, and SHAPE NOW ENCODES ROLE: a button
+   is round-ended, a field and a tile keep the 12px `--gg-r-ctl`, so you can
+   tell what a thing does from its corners before you read it. */
 .gg-btn {
   background: #1d6466 !important;
   color: #fff9e3 !important;
   padding: 14px 18px;
-  border-radius: var(--gg-r-ctl);
+  border-radius: var(--gg-r-pill);
   font-size: var(--gg-t-md, 16px);
   min-height: var(--gg-ctl-h, 46px);
   /* 700, matching every other button on the site. The landing page's buttons
@@ -188,7 +201,7 @@ input[type="text"]:focus {
   color: #555 !important;
   border: none !important;
   padding: 12px 14px;
-  border-radius: var(--gg-r-ctl);
+  border-radius: var(--gg-r-pill);
   cursor: pointer;
   width: 100%;
   margin-top: 12px;
@@ -311,7 +324,7 @@ input[type="text"]:focus {
 #tips-card h3 {
   margin: 0 0 6px 0;
   font-family: 'Fraunces', 'Georgia', serif;
-  font-size: 21px;
+  font-size: var(--gg-t-lg, 21px);
   font-weight: 600;
   font-variation-settings: 'SOFT' 50, 'WONK' 0;
   color: #0f5132;
@@ -325,7 +338,7 @@ input[type="text"]:focus {
 
 #tips-card li {
   margin-bottom: 4px;
-  font-size: 14px;
+  font-size: var(--gg-t-sm, 14px);
   color: #2f6f57;
 }
 
@@ -377,7 +390,7 @@ input[type="text"]:focus {
   right: 0;
   text-align: center;
 
-  font-size: 18px;
+  font-size: var(--gg-t-md, 16px);
   font-weight: 600;
   color: #2f5d50;
 
@@ -496,7 +509,7 @@ input[type="text"]:focus {
   }
 
   .gg-tile p {
-    font-size: 15px;
+    font-size: var(--gg-t-sm, 14px);
   }
 
   #select-wrap .gg-card {
@@ -512,20 +525,20 @@ input[type="text"]:focus {
   max-width: 300px;
 }
 
-#tips-card h3 {
-  font-size: 13px;
-}
-
-#tips-card li {
-  font-size: 11px;
-}
-
-  .gg-title { font-size: 32px; }
-  .gg-sub { font-size: 15px; line-height: 1.5; }
-  .gg-btn { font-size: 18px; padding: 16px 20px; min-height: 52px; }
-  .gg-back { font-size: 18px; padding: 16px; min-height: 48px; }
+  /* ══ FOUR MORE DEAD RULES, DELETED ══
+     Every one of these is set again further down this SAME 768 block, most
+     of them with `!important`, so none of the four could ever fire:
+     `#tips-card h3` and `li` are re-set in the tips block, `.gg-title` by
+     `.gg-card h2, .gg-card h3, .gg-title` and `.gg-sub` by
+     `.gg-sub, .gg-card p`. They were four of the eighteen sizes this garden
+     was counted as having, and not one of them was ever on screen. */
+  /* THESE TWO ARE DELETED AND THAT IS NOT A LOSS: a second `.gg-btn,
+     .gg-back` rule further down this same 768 block sets 16px, 13px 20px
+     and a 46px min-height WITH `!important`, so the 18px and the 52px here
+     could never once have applied. A rule that cannot fire is a trap, since
+     the next person edits it and nothing moves. */
   .gg-card { padding: 28px 22px; }
-  textarea, input[type="text"] { font-size: 16px; min-height: 48px; }
+  textarea, input[type="text"] { font-size: var(--gg-t-md, 16px); min-height: 48px; }
 /* Remove mobile link styling */
 a,
 a:visited,
@@ -649,16 +662,16 @@ button {
    with SOFT 50, like every other heading in the project. */
 .gg-auth-card h1 {
   font-family: 'Fraunces', 'Georgia', serif;
-  font-size: 26px; font-weight: 600;
+  font-size: var(--gg-t-xl, 26px); font-weight: 600;
   font-variation-settings: 'SOFT' 50, 'WONK' 0;
   color: #0f5132; margin: 0 0 6px; text-align: center;
 }
 .gg-auth-sub {
-  font-size: 15px; color: #2c7a7b; line-height: 1.5; margin: 0 0 18px;
+  font-size: var(--gg-t-sm, 14px); color: #2c7a7b; line-height: 1.5; margin: 0 0 18px;
   text-align: center;
 }
 .gg-auth-card label {
-  display: block; font-size: 0.74rem; font-weight: 700; color: #2c7a7b;
+  display: block; font-size: var(--gg-t-xs, 12px); font-weight: 700; color: #2c7a7b;
   text-transform: uppercase; letter-spacing: 0.03em; margin: 12px 0 5px;
 }
 /* `box-sizing` is the whole reason these used to hang over both edges of the
@@ -672,11 +685,11 @@ button {
 .gg-auth-card input,
 .gg-auth-card button { box-sizing: border-box; }
 .gg-auth-card input {
-  width: 100%; padding: 11px 12px; font-size: 0.95rem; font-family: inherit;
+  width: 100%; padding: 11px 12px; font-size: var(--gg-t-md, 16px); font-family: inherit;
   border: 1px solid #cfe5e1; border-radius: var(--gg-r-ctl); background: #fbfefd; color: #0f5132;
 }
 .gg-auth-card input:focus { outline: none; border-color: powderblue; box-shadow: 0 0 0 2px powderblue; }
-.gg-auth-msg { font-size: 0.82rem; color: #4a7c72; min-height: 1.2em; margin: 12px 0 0; line-height: 1.4; }
+.gg-auth-msg { font-size: var(--gg-t-sm, 14px); color: #4a7c72; min-height: 1.2em; margin: 12px 0 0; line-height: 1.4; }
 .gg-auth-msg.bad { color: #c0553f; }
 /* Identical to `.gg-btn`, which is the garden's primary action everywhere
    else: mediumturquoise, snow, radius 12, 18px at weight 700, and the same
@@ -684,7 +697,7 @@ button {
    project shaped like that. */
 .gg-auth-btn {
   width: 100%; margin-top: 16px; padding: 14px 18px; border: none; border-radius: var(--gg-r-ctl);
-  background: #1d6466; color: #fff9e3; font-size: 18px; font-weight: 700;
+  background: #1d6466; color: #fff9e3; font-size: var(--gg-t-md, 16px); font-weight: 700;
   font-family: inherit; cursor: pointer; transition: transform .15s, background .15s;
 }
 /* `turquoise` WAS THE HOVER, brighter still. #257e78 is hsl(176,55%,32%),
@@ -693,24 +706,24 @@ button {
 .gg-auth-btn:disabled { opacity: 0.55; cursor: default; }
 .gg-auth-alt {
   width: 100%; margin-top: 10px; padding: 8px; border: none; background: none;
-  color: #2c7a7b; font-size: 0.83rem; font-family: inherit; cursor: pointer;
+  color: #2c7a7b; font-size: var(--gg-t-sm, 14px); font-family: inherit; cursor: pointer;
   text-decoration: underline;
 }
 /* the quiet third rank: forgot your password, under the two real choices */
 .gg-auth-link {
   width: 100%; margin-top: 2px; padding: 4px; border: none; background: none;
-  color: #4a7c72; font-size: 0.78rem; font-family: inherit; cursor: pointer;
+  color: #4a7c72; font-size: var(--gg-t-sm, 14px); font-family: inherit; cursor: pointer;
   text-decoration: underline;
 }
 .gg-auth-link:disabled { opacity: 0.5; cursor: default; }
-.gg-auth-hint { font-size: 0.75rem; color: #6b9a90; margin: 6px 0 0; display: none; }
+.gg-auth-hint { font-size: var(--gg-t-xs, 12px); color: #6b9a90; margin: 6px 0 0; display: none; }
 /* The way past the gate without an account. It sits outside the form and below
    a rule, because it is not one of the sign in choices; it is the other mode
    the project has always had. */
 .gg-auth-skip {
   width: 100%; margin-top: 18px; padding: 10px 8px 0; background: none; cursor: pointer;
   border: none; border-top: 1px solid #e6efed;
-  color: #6b9a90; font-size: 0.8rem; font-family: inherit; text-decoration: underline;
+  color: #6b9a90; font-size: var(--gg-t-sm, 14px); font-family: inherit; text-decoration: underline;
 }
 
 /* Who is signed in, and the way out. Bottom left: Home is top left, Save PNG is
@@ -726,7 +739,7 @@ button {
   display: inline-flex; align-items: center; gap: 8px;
   background: rgba(255,249,227,0.92); border: 1.5px solid #b7e4e7; border-radius: var(--gg-r-pill);
   padding: 6px 8px 6px 14px; box-shadow: 0 2px 10px rgba(29,100,102,0.14);
-  font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #1d6466;
+  font-family: Arial, Helvetica, sans-serif; font-size: var(--gg-t-xs, 12px); color: #1d6466;
   max-width: min(70vw, 320px);
 }
 .gg-account-who {
@@ -735,10 +748,10 @@ button {
 .gg-account-out {
   flex: 0 0 auto; border: none; border-radius: var(--gg-r-pill); cursor: pointer;
   background: #e1f7f7; color: #1d6466; font-family: inherit;
-  font-size: 11px; font-weight: 700; padding: 5px 11px;
+  font-size: var(--gg-t-xs, 12px); font-weight: 700; padding: 5px 11px;
 }
 .gg-account-out:hover { background: #b7e4e7; }
-@media (max-width: 768px) { #gg-account { font-size: 11px; left: 10px; bottom: 12px; } }
+@media (max-width: 768px) { #gg-account { font-size: var(--gg-t-xs, 12px); left: 10px; bottom: 12px; } }
 
 /* Card headings match the landing page's, so a garden does not read as a
    different website from the page that introduces it. The sketches build these
@@ -783,22 +796,22 @@ button {
      ratio of 1.8; at the sizes a phone was getting it had fallen to about
      1.2 and the question read as a label. */
   .gg-card h2, .gg-card h3, .gg-title {
-    font-size: 25px !important;
+    font-size: var(--gg-t-xl, 26px) !important;
     line-height: 1.16 !important;
     margin-bottom: 10px !important;
   }
-  .gg-sub, .gg-card p { font-size: 15px !important; line-height: 1.5 !important; }
+  .gg-sub, .gg-card p { font-size: var(--gg-t-sm, 14px) !important; line-height: 1.5 !important; }
 
   /* Controls at a thumb's size. 44px is the smallest target anybody should
      have to hit on a touch screen, and the buttons were coming out at 34. */
   .gg-btn, .gg-back {
-    font-size: 16px !important;
+    font-size: var(--gg-t-md, 16px) !important;
     padding: 13px 20px !important;
     min-height: 46px !important;
     border-radius: var(--gg-r-pill) !important;
   }
   .gg-card input[type="text"], .gg-card textarea {
-    font-size: 16px !important;   /* under 16 and iOS zooms the page on focus */
+    font-size: var(--gg-t-md, 16px) !important;   /* under 16 and iOS zooms the page on focus */
     padding: 12px 14px !important;
   }
 
@@ -814,17 +827,17 @@ button {
      them size to what they hold. The other `.gg-tile` screens, which really
      do carry four things, keep the 150. */
   #pick-wrap .gg-tile { padding: 10px 6px 10px !important; min-height: 0 !important; }
-  .gg-tile p { font-size: 14px !important; line-height: 1.35 !important; }
+  .gg-tile p { font-size: var(--gg-t-sm, 14px) !important; line-height: 1.35 !important; }
   .preview-holder { width: 120px !important; height: 86px !important; }
 
   /* The tips card, which folds on a phone: see garden-cursor.js. Its heading
      is the tap target, so it cannot be 13px. */
   #tips-card { max-width: min(92vw, 340px) !important; }
-  #tips-card h3 { font-size: 17px !important; padding: 4px 0 !important; }
-  #tips-card li { font-size: 13.5px !important; line-height: 1.5 !important; }
+  #tips-card h3 { font-size: var(--gg-t-md, 16px) !important; padding: 4px 0 !important; }
+  #tips-card li { font-size: var(--gg-t-sm, 14px) !important; line-height: 1.5 !important; }
 
   /* The line that says the day is done. */
-  #daily-note { font-size: 14px !important; }
+  #daily-note { font-size: var(--gg-t-sm, 14px) !important; }
 
   /* THE TITLE STARTS BELOW THE ICON ROW. Both are positioned from the top of
      the same screen: the four round controls sit at top 16 and are 34 tall,
@@ -872,7 +885,7 @@ button {
   input[type="text"]:not(#gg-name), input[type="email"], input[type="password"],
   input[type="search"], input[type="number"], input[type="tel"],
   input[type="date"], textarea, select {
-    font-size: 16px !important;
+    font-size: var(--gg-t-md, 16px) !important;
   }
 }
 

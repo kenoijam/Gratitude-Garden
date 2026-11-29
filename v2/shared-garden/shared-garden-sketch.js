@@ -4245,7 +4245,7 @@ function chip(row, label, onGo, muted) {
   b.style("background", muted ? "#f6faf8" : "#ffffff");
   b.style("color", muted ? "#6d8f8a" : "#1d6466");
   b.style("font-family", "Arial, Helvetica, sans-serif");
-  b.style("font-size", "13px");
+  b.style("font-size", "var(--gg-t-sm, 14px)");
   b.style("font-weight", muted ? "400" : "600");
   b.style("cursor", "pointer");
   b.style("pointer-events", "auto");
@@ -4395,7 +4395,7 @@ function whereBtn(label, under, icon, fn) {
   b.html('<span style="display:block;margin:0 auto 7px;width:30px;height:30px">' +
          (icon || "") + '</span>' +
          '<span style="display:block">' + label + '</span>' +
-         '<span style="display:block;font-weight:400;font-size:12.5px;' +
+         '<span style="display:block;font-weight:400;font-size:var(--gg-t-xs, 12px);' +
          'opacity:0.85;margin-top:auto;padding-top:5px">' + under + '</span>');
   /* THE SUB SITS AT THE BOTTOM, `margin-top:auto` INSIDE A FLEX COLUMN, and
      that is what keeps the pair level. "Today's open garden" wraps to two
@@ -4414,7 +4414,7 @@ function whereBtn(label, under, icon, fn) {
   b.style("border", "none");
   b.style("border-radius", "var(--gg-r-ctl)");
   b.style("padding", "16px 12px 15px");
-  b.style("font-size", "16px");
+  b.style("font-size", "var(--gg-t-md, 16px)");
   b.style("font-weight", "700");
   b.style("line-height", "1.3");
   b.style("width", "100%");
@@ -4444,7 +4444,7 @@ wherePeek.style("padding", "8px 4px");
 wherePeek.style("background", "none");
 wherePeek.style("border", "none");
 wherePeek.style("color", "#2c7a7b");
-wherePeek.style("font-size", "14px");
+wherePeek.style("font-size", "var(--gg-t-sm, 14px)");
 wherePeek.style("text-decoration", "underline");
 wherePeek.style("cursor", "pointer");
 wherePeek.style("pointer-events", "auto");
@@ -4565,7 +4565,7 @@ function paintCircleList() {
   const lab = createP(list.length === 1 ? "A circle you are in:" : "Circles you are in:")
     .parent(circleList);
   lab.style("font-family", "Arial, Helvetica, sans-serif");
-  lab.style("font-size", "11.5px");
+  lab.style("font-size", "var(--gg-t-xs, 12px)");
   lab.style("letter-spacing", "0.08em");
   lab.style("text-transform", "uppercase");
   lab.style("color", "#6d8f8a");
@@ -4595,7 +4595,7 @@ function paintCircleList() {
     go.style("background", "none");
     go.style("color", "#1d6466");
     go.style("font-family", "Arial, Helvetica, sans-serif");
-    go.style("font-size", "13px");
+    go.style("font-size", "var(--gg-t-sm, 14px)");
     go.style("font-weight", "600");
     go.style("max-width", "190px");
     go.style("overflow", "hidden");
@@ -4636,9 +4636,9 @@ circlesBack.addClass("gg-hov");
 circlesBack.style("background", "#e0e0e0");
 circlesBack.style("color", "#666");
 circlesBack.style("border", "none");
-circlesBack.style("border-radius", "var(--gg-r-ctl)");
+circlesBack.style("border-radius", "var(--gg-r-pill)");
 circlesBack.style("padding", "11px");
-circlesBack.style("font-size", "14px");
+circlesBack.style("font-size", "var(--gg-t-sm, 14px)");
 circlesBack.style("width", "100%");
 circlesBack.style("margin", "16px 0 0");
 circlesBack.style("cursor", "pointer");
@@ -4673,7 +4673,7 @@ gratitudeField.style("border", "2px solid #bde0d6");
 gratitudeField.style("border-radius", "var(--gg-r-ctl)");
 gratitudeField.style("height", "110px");
 gratitudeField.style("padding", "18px 16px 16px 16px");
-gratitudeField.style("font-size", "16px");
+gratitudeField.style("font-size", "var(--gg-t-md, 16px)");
 gratitudeField.style("resize", "vertical");
 gratitudeField.style("pointer-events", "auto");
 gratitudeField.input(() => {
@@ -4712,7 +4712,7 @@ if (carried && carried.gratitude) {
   const note = createP("Brought over from your own garden. Change it or leave it.")
     .parent(card);
   note.style("font-family", "Arial, Helvetica, sans-serif");
-  note.style("font-size", "12.5px");
+  note.style("font-size", "var(--gg-t-xs, 12px)");
   note.style("color", "#5a9e8e");
   note.style("text-align", "left");
   note.style("margin", "6px 0 0");
@@ -4767,7 +4767,7 @@ if (circleCode) {
   const circleHead = createP("You are in the circle <b>" + circleName() + "</b>.")
     .parent(circleBox);
   circleHead.style("font-family", "Arial, Helvetica, sans-serif");
-  circleHead.style("font-size", "13px");
+  circleHead.style("font-size", "var(--gg-t-sm, 14px)");
   circleHead.style("line-height", "1.5");
   circleHead.style("color", "#2f6260");
   circleHead.style("margin", "0 0 9px");
@@ -4814,7 +4814,7 @@ peekLink.style("padding", "8px 4px");
 peekLink.style("background", "none");
 peekLink.style("border", "none");
 peekLink.style("color", "#2c7a7b");
-peekLink.style("font-size", "14px");
+peekLink.style("font-size", "var(--gg-t-sm, 14px)");
 peekLink.style("text-decoration", "underline");
 peekLink.style("cursor", "pointer");
 peekLink.style("pointer-events", "auto");
@@ -4833,7 +4833,7 @@ if (!circleCode) {
   backToWhere.style("background", "none");
   backToWhere.style("border", "none");
   backToWhere.style("color", "#6d8f8a");
-  backToWhere.style("font-size", "13px");
+  backToWhere.style("font-size", "var(--gg-t-sm, 14px)");
   backToWhere.style("cursor", "pointer");
   backToWhere.style("pointer-events", "auto");
   backToWhere.mousePressed(() => showStep("where"));
@@ -4861,7 +4861,7 @@ usernameField.style("border", "2px solid #bde0d6");
 usernameField.style("border-radius", "var(--gg-r-ctl)");
 usernameField.style("height", "110px");
 usernameField.style("padding", "18px 16px 16px 16px");
-usernameField.style("font-size", "16px");
+usernameField.style("font-size", "var(--gg-t-md, 16px)");
 usernameField.style("margin-bottom", "20px");
 usernameField.style("resize", "none");
 usernameField.style("pointer-events", "auto");
@@ -4871,7 +4871,7 @@ refreshUsernameStep();
 });
 
 usernameNote = createP("").parent(usernameCard);
-usernameNote.style("font-size", "13px");
+usernameNote.style("font-size", "var(--gg-t-xs, 12px)");
 usernameNote.style("color", "#2c7a7b");
 usernameNote.style("margin", "-12px 0 14px");
 usernameNote.style("text-align", "left");
@@ -5006,7 +5006,7 @@ nameSpan.style("text-align", "center");
 nameSpan.style("width", "100%");
 nameSpan.style("color", "#0f5132");
 if (isNarrow) {
-nameSpan.style("font-size", "14px");
+nameSpan.style("font-size", "var(--gg-t-sm, 14px)");
 }
 
 const meaningSpan = createSpan(sp.meaning).addClass("gg-tile-meaning").parent(tile);
@@ -5014,7 +5014,10 @@ meaningSpan.style("text-align", "center");
 meaningSpan.style("width", "100%");
 meaningSpan.style("color", "#2c7a7b");
 meaningSpan.style("line-height", "1.2");
-meaningSpan.style("font-size", isNarrow ? "9px" : "11px");
+/* ONE SIZE, `--gg-t-xs`. It was 9 on a phone and 11 on a laptop with the
+   stylesheet forcing 11.5 over both, so one line of text had three values
+   and the one that actually painted was in neither branch. */
+meaningSpan.style("font-size", "var(--gg-t-xs, 12px)");
 tile.mousePressed(() => {
   /* NO NAME GUARD HERE ANY MORE, and leaving it in was a real bug. It read
      `if (!username.trim()) { ...ask for a name...; return; }`, which was
@@ -5077,7 +5080,7 @@ createElement("h2", "Your Flower").addClass("gg-title").style("margin-bottom", "
    and not only back on the grid where you picked it. */
 const confirmMeaning = createDiv().id("confirm-meaning").parent(confirmCard);
 confirmMeaning.style("text-align", "center");
-confirmMeaning.style("font-size", "13px");
+confirmMeaning.style("font-size", "var(--gg-t-sm, 14px)");
 confirmMeaning.style("color", "#2c7a7b");
 confirmMeaning.style("font-style", "italic");
 confirmMeaning.style("margin-bottom", "4px");
@@ -5088,7 +5091,7 @@ confirmPreviewHolder.style("height", "140px");
 confirmPreviewHolder.style("margin", "12px auto");
 
 const confirmColorLabel = createP("Choose your flower color:").parent(confirmCard);
-confirmColorLabel.style("font-size", "14px");
+confirmColorLabel.style("font-size", "var(--gg-t-sm, 14px)");
 confirmColorLabel.style("color", "#0f5132");
 confirmColorLabel.style("margin", "12px 0 8px 0");
 
@@ -5129,7 +5132,7 @@ idRule.style("background", "#d9ece5");
 idRule.style("margin", "18px 0 14px 0");
 
 const idLabel = createP("Who is this from?").parent(confirmCard);
-idLabel.style("font-size", "12.5px");
+idLabel.style("font-size", "var(--gg-t-xs, 12px)");
 idLabel.style("font-weight", "700");
 idLabel.style("letter-spacing", "0.07em");
 idLabel.style("text-transform", "uppercase");
@@ -5143,7 +5146,7 @@ idRow.style("margin-bottom", "8px");
 idRow.style("pointer-events", "auto");
 
 const idNote = createP("").parent(confirmCard);
-idNote.style("font-size", "12.5px");
+idNote.style("font-size", "var(--gg-t-xs, 12px)");
 idNote.style("color", "#5a9e8e");
 idNote.style("line-height", "1.5");
 idNote.style("margin", "0 0 14px 0");
@@ -5233,8 +5236,11 @@ function buildIdRow() {
     b.style("padding", "10px 4px");
     b.style("min-height", "44px");
     b.style("border", "2px solid #bde0d6");
-    b.style("border-radius", "var(--gg-r-sm)");
-    b.style("font-size", "13.5px");
+    /* `--gg-r-ctl`, the corner every other CHOICE in the project takes: the
+       fork's two, this garden's own where tiles, the flower picker's eight.
+       `--gg-r-sm` 8 is a badge or a swatch, not something you pick. */
+    b.style("border-radius", "var(--gg-r-ctl)");
+    b.style("font-size", "var(--gg-t-sm, 14px)");
     b.style("font-weight", "600");
     b.style("cursor", "pointer");
     b.style("pointer-events", "auto");
@@ -5269,7 +5275,7 @@ nameRow.style("margin", "4px 0 14px");
 const nameLabel = createElement("label", "Write your name").parent(nameRow);
 nameLabel.attribute("for", "select-name-field");
 nameLabel.style("display", "block");
-nameLabel.style("font-size", "12.5px");
+nameLabel.style("font-size", "var(--gg-t-xs, 12px)");
 nameLabel.style("font-weight", "600");
 nameLabel.style("color", "#0f5132");
 nameLabel.style("margin", "0 0 6px");
@@ -5332,7 +5338,7 @@ syncNameRow();
    guard is no guard at all. A `var` hoists as undefined and can be tested. */
 publicNote = createP("").parent(confirmCard);
 publicNote.style("font-family", "Arial, Helvetica, sans-serif");
-publicNote.style("font-size", "12.5px");
+publicNote.style("font-size", "var(--gg-t-xs, 12px)");
 publicNote.style("line-height", "1.45");
 publicNote.style("color", "#5a8f8d");
 publicNote.style("margin", "2px 0 12px");
@@ -5516,7 +5522,7 @@ dailyNote.style("max-width", "max(260px, min(620px, calc(100vw - 400px)))");
 dailyNote.style("z-index", "30");
 dailyNote.style("pointer-events", "none");
 dailyNote.style("font-family", "Arial, Helvetica, sans-serif");
-dailyNote.style("font-size", "15px");
+dailyNote.style("font-size", "var(--gg-t-sm, 14px)");
 dailyNote.style("color", "#2c7a7b");
 /* No text shadow. A white shadow under this teal on a pale sky is a halo
    rather than a lift: it fattens every letter by a pixel and reads as print
@@ -5592,7 +5598,7 @@ tag.style("bottom", "75px");
 tag.style("left", "50%");
 tag.style("transform", "translateX(-50%)");
 tag.style("color", "#0f5132");
-tag.style("font-size", "13px");
+tag.style("font-size", "var(--gg-t-xs, 12px)");
 tag.style("font-weight", "500");
 tag.style("pointer-events", "none");
 tag.style("opacity", "0");
@@ -5722,7 +5728,7 @@ if (back) {
      the one control inside it has to take them back for itself. */
   back.style.cssText = "border:none;cursor:pointer;" +
     "background:#1d6466;color:#fff9e3;font-family:Arial,Helvetica,sans-serif;" +
-    "font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:var(--gg-r-pill);" +
+    "font-size:var(--gg-t-xs, 12px);font-weight:700;padding:6px 14px;border-radius:var(--gg-r-pill);" +
     "line-height:1.1;white-space:nowrap;pointer-events:auto;" +
     "box-shadow:0 2px 8px rgba(29,100,102,0.28);transition:filter .15s,transform .15s;";
   back.onpointerenter = () => { back.style.filter = "brightness(1.12)"; back.style.transform = "scale(1.04)"; };

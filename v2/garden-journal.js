@@ -287,7 +287,7 @@
     /* The month is the one date the header spells out, so it carries the
        page's heading weight rather than the small grey label a panel title
        would have taken. */
-    '.gj-month{font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:600;' +
+    '.gj-month{font-family:Fraunces,Georgia,serif;font-size:var(--gg-t-md, 16px);font-weight:600;' +
       "font-variation-settings:'SOFT' 50,'WONK' 0;color:#0f5132;letter-spacing:0;}" +
     '#gj-close{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;' +
       'border:1.5px solid #b7e4e7;background:rgba(255,249,227,0.92);color:#1d6466;cursor:pointer;' +
@@ -307,7 +307,7 @@
       'padding:8px 12px 8px 38px;display:flex;align-items:center;' +
       'justify-content:space-between;gap:8px;}' +
     '.gj-turn-btn{display:flex;align-items:center;gap:6px;border:0;background:none;' +
-      'font-family:inherit;font-size:12.5px;font-weight:700;color:#2c7a7b;' +
+      'font-family:inherit;font-size:var(--gg-t-xs, 12px);font-weight:700;color:#2c7a7b;' +
       'padding:7px 9px;border-radius:var(--gg-r-sm);cursor:pointer;}' +
     '.gj-turn-btn:hover:not(:disabled){background:#e9f7f5;}' +
     '.gj-turn-btn:disabled{opacity:.32;cursor:not-allowed;}' +
@@ -317,7 +317,7 @@
        number sits in a dark pill. Weeks from the months either side are left
        blank rather than greyed, so the grid is only ever one month. */
     '.gj-weekdays{display:grid;grid-template-columns:repeat(7,1fr);padding:10px 0 0;}' +
-    '.gj-weekdays span{text-align:center;font-size:10.5px;letter-spacing:.04em;' +
+    '.gj-weekdays span{text-align:center;font-size:var(--gg-t-xs, 12px);letter-spacing:.04em;' +
       'color:#8aa9a7;text-transform:uppercase;}' +
     '#gj-month{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;column-gap:2px;}' +
     '.gj-cell{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0 4px;' +
@@ -333,11 +333,11 @@
     '.gj-cell[data-on="1"]:hover .gj-slot{box-shadow:0 0 0 2px #7fcdcd;}' +
     '.gj-cell:focus-visible{outline:2px solid #1d6466;outline-offset:1px;}' +
     '.gj-cell:disabled{cursor:default;}' +
-    '.gj-cell .gj-num{font-size:11.5px;color:#5a8f8d;min-width:22px;height:17px;' +
+    '.gj-cell .gj-num{font-size:var(--gg-t-xs, 12px);color:#5a8f8d;min-width:22px;height:17px;' +
       'line-height:17px;padding:0 5px;border-radius:var(--gg-r-pill);text-align:center;box-sizing:border-box;}' +
     '.gj-cell[data-state="future"] .gj-num{color:#b3c7c5;}' +
     '.gj-cell[data-today="1"] .gj-num{background:#1d6466;color:#fff9e3;font-weight:700;}' +
-    '.gj-month-note{font-size:12.5px;color:#5a8f8d;padding:7px 2px;}' +
+    '.gj-month-note{font-size:var(--gg-t-xs, 12px);color:#5a8f8d;padding:7px 2px;}' +
 
     /* TWO VIEWS OF ONE BOOK. The month is the cover you open onto; a day is a
        page you turn to. Each takes the whole book, so neither is squeezed,
@@ -348,15 +348,15 @@
       '#gj-panel[data-view="day"] .gj-weekdays,' +
       '#gj-panel[data-view="day"] .gj-month-note{display:none;}' +
     '.gj-back{display:flex;align-items:center;gap:5px;border:0;background:none;cursor:pointer;' +
-      'font-family:inherit;font-size:13px;font-weight:700;color:#1d6466;padding:6px 8px 6px 4px;' +
+      'font-family:inherit;font-size:var(--gg-t-sm, 14px);font-weight:700;color:#1d6466;padding:6px 8px 6px 4px;' +
       'border-radius:var(--gg-r-sm);flex:0 0 auto;}' +
     '.gj-back:hover{background:#e9f7f5;}' +
-    '#gj-panel[data-view="day"] .gj-month{font-size:15px;text-align:right;}' +
+    '#gj-panel[data-view="day"] .gj-month{font-size:var(--gg-t-sm, 14px);text-align:right;}' +
 
     '#gj-body{flex:1 1 auto;overflow-y:auto;padding:14px 18px 18px 38px;}' +
-    '.gj-species{font-size:14px;font-weight:700;color:#0f5132;margin:0 0 2px;}' +
-    '.gj-meaning{font-size:13px;color:#5a8f8d;margin:0 0 12px;}' +
-    '.gj-field{font-size:13.5px;color:#2f6260;line-height:1.55;margin:0 0 7px;}' +
+    '.gj-species{font-size:var(--gg-t-sm, 14px);font-weight:700;color:#0f5132;margin:0 0 2px;}' +
+    '.gj-meaning{font-size:var(--gg-t-sm, 14px);color:#5a8f8d;margin:0 0 12px;}' +
+    '.gj-field{font-size:var(--gg-t-sm, 14px);color:#2f6260;line-height:1.55;margin:0 0 7px;}' +
     '.gj-field b{color:#0f5132;}' +
     /* CONTAIN, NOT COVER. A 4:3 box cropping to fill turned a portrait
        photo into a strip through its middle, which on a screenshot is
@@ -399,9 +399,9 @@
       'box-shadow:0 18px 60px rgba(0,0,0,.42);display:block;}' +
     '.gj-lb-close{position:absolute;top:16px;right:16px;width:38px;height:38px;' +
       'border-radius:50%;border:0;background:rgba(255,249,227,0.92);color:#1d6466;' +
-      'font-size:17px;line-height:1;display:flex;align-items:center;' +
+      'font-size:var(--gg-t-md, 16px);line-height:1;display:flex;align-items:center;' +
       'justify-content:center;}' +
-    '.gj-quote{font-size:14px;color:#2f6260;line-height:1.6;margin:0 0 12px;' +
+    '.gj-quote{font-size:var(--gg-t-sm, 14px);color:#2f6260;line-height:1.6;margin:0 0 12px;' +
       'padding-left:11px;border-left:2.5px solid #bde0d6;overflow-wrap:anywhere;}' +
     /* THE GLAD LINE READS LOUDER THAN THE JOURNAL UNDER IT, because it is
        the answer to the question the whole project is named after. Same
@@ -411,20 +411,20 @@
        labels so it reads as one. No colon: the line under it IS the
        answer, and a dangling colon with the words on the next line reads
        as a field that failed to fill. */
-    '.gj-glad-ask{font-size:11.5px;font-weight:700;letter-spacing:.06em;' +
+    '.gj-glad-ask{font-size:var(--gg-t-xs, 12px);font-weight:700;letter-spacing:.06em;' +
     'text-transform:uppercase;color:#7b9e97;margin:0 0 3px;}' +
-    '.gj-glad{font-size:15px;color:#1d6466;line-height:1.55;margin:0 0 10px;' +
+    '.gj-glad{font-size:var(--gg-t-sm, 14px);color:#1d6466;line-height:1.55;margin:0 0 10px;' +
       'padding-left:11px;border-left:2.5px solid #4db6ac;overflow-wrap:anywhere;}' +
-    '.gj-none{font-size:13.5px;color:#8aa9a7;line-height:1.6;margin:0;}' +
-    '.gj-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;' +
+    '.gj-none{font-size:var(--gg-t-sm, 14px);color:#8aa9a7;line-height:1.6;margin:0;}' +
+    '.gj-h{font-size:var(--gg-t-xs, 12px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;' +
       'color:#8aa9a7;margin:18px 0 9px;}' +
     '.gj-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;' +
       'border-bottom:1px solid #f1f7f6;}' +
     '.gj-row:last-child{border-bottom:none;}' +
     '.gj-row canvas{width:34px;height:34px;flex:0 0 auto;display:block;}' +
     '.gj-row .gj-who{min-width:0;}' +
-    '.gj-row b{display:block;font-size:13px;color:#0f5132;}' +
-    '.gj-row p{font-size:13px;color:#2f6260;line-height:1.5;margin:2px 0 0;' +
+    '.gj-row b{display:block;font-size:var(--gg-t-sm, 14px);color:#0f5132;}' +
+    '.gj-row p{font-size:var(--gg-t-sm, 14px);color:#2f6260;line-height:1.5;margin:2px 0 0;' +
       'overflow-wrap:anywhere;}' +
     '.gj-mine{border-left:2.5px solid #7fcdcd;padding-left:9px;margin-left:-11px;}' +
 
@@ -435,9 +435,9 @@
        stylesheets. */
     '@media (max-width:560px){#gj-head{padding-left:34px;}' +
       '#gj-body{padding-left:30px;padding-right:12px;}#gj-foot{padding-left:30px;}' +
-      '.gj-month{font-size:16px;}' +
+      '.gj-month{font-size:var(--gg-t-md, 16px);}' +
       '.gj-cell .gj-slot,.gj-cell canvas{width:34px;height:34px;}' +
-      '.gj-cell .gj-num{font-size:11px;min-width:20px;}' +
+      '.gj-cell .gj-num{font-size:var(--gg-t-xs, 12px);min-width:20px;}' +
       '#gj-month{row-gap:2px;}}';
 
   var BOOK =

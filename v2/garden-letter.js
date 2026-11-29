@@ -142,7 +142,7 @@
     ".gl-bloom{width:68px;height:68px;display:block;margin:0 auto 10px;}",
 
     ".gl-hello{font-family:'Fraunces',Georgia,serif;font-weight:600;",
-    "font-variation-settings:'SOFT' 50,'WONK' 0;font-size:26px;color:#1d6466;",
+    "font-variation-settings:'SOFT' 50,'WONK' 0;font-size:var(--gg-t-xl, 26px);color:#1d6466;",
     "margin:0 0 14px;}",
 
     /* ONE HEADING AND ONE BODY, AND NOTHING ELSE. The card carried FOUR
@@ -157,7 +157,7 @@
        thing said rather than by changing face, and the signature is the body
        in italic and the garden's teal, which is enough to read as a
        signature without being a third treatment. */
-    ".gl-card p{font-family:Arial,Helvetica,sans-serif;font-size:15px;",
+    ".gl-card p{font-family:Arial,Helvetica,sans-serif;font-size:var(--gg-t-sm, 14px);",
     "line-height:1.65;color:#2f6260;margin:0 0 13px;}",
     ".gl-card p:last-of-type{margin-bottom:18px;}",
 
@@ -168,13 +168,20 @@
     ".gl-card p.gl-last{color:#1d6466;}",
 
     ".gl-sign{font-family:Arial,Helvetica,sans-serif;font-style:italic;",
-    "font-size:15px;color:#429288;margin:0 0 18px;}",
+    "font-size:var(--gg-t-sm, 14px);color:#429288;margin:0 0 18px;}",
 
-    ".gl-go{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:16px;",
-    "width:100%;min-height:48px;border:none;border-radius:var(--gg-r-pill);background:#26a69a;",
-    "color:#fffdf7;transition:background .2s ease;}",
-    ".gl-go:hover{background:#1d8e84;}",
-    "@media (hover:none){.gl-go:hover{background:#26a69a;}}",
+    ".gl-go{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:var(--gg-t-md, 16px);",
+    /* ══ THE PROJECT'S ONE PRIMARY, AND THIS ONE WAS FAILING AA ══
+       It was `#26a69a` with `#fffdf7`, which measures **2.94** against the
+       4.5 a button label needs, on the FIRST button anybody ever presses
+       here: the letter opens on a first visit, before the page. `#1d6466`
+       with `#fff9e3` is 6.49 and is what `.btn-primary`, `.gg-btn`,
+       `.ga-btn` and `.gs-btn` all carry; the hover `#257e78` keeps the
+       cream at 4.59. `#26a69a` was a fifth teal doing the work of one. */
+    "width:100%;min-height:var(--gg-ctl-h, 46px);border:none;border-radius:var(--gg-r-pill);",
+    "background:#1d6466;color:#fff9e3;transition:background .2s ease;}",
+    ".gl-go:hover{background:#257e78;}",
+    "@media (hover:none){.gl-go:hover{background:#1d6466;}}",
 
     /* The small way out at the corner. It is a second control doing the same
        thing as the button, which is right here: the button is an invitation
@@ -189,7 +196,7 @@
        against 20) but less than the laptop's 40, since 40 either side of a
        345 wide card leaves 265 of text and the lines start breaking badly. */
     "@media (max-width:420px){.gl-card{padding:26px 24px 22px;}",
-    ".gl-hello{font-size:22px;}}",
+    ".gl-hello{font-size:var(--gg-t-lg, 21px);}}",
 
     /* The rise is the only motion here, so it is the only thing to opt out
        of; the card itself still arrives. */

@@ -568,7 +568,7 @@
     '#gg-music-hint{position:absolute;top:100%;right:0;margin-top:9px;width:196px;' +
       'background:rgba(255,249,227,0.97);border:1.5px solid #b7e4e7;border-radius:var(--gg-r-ctl);' +
       'box-shadow:0 4px 16px rgba(29,100,102,0.16);padding:10px 12px;' +
-      'color:#1d6466;font-size:12.5px;line-height:1.45;text-align:left;' +
+      'color:#1d6466;font-size:var(--gg-t-xs, 12px);line-height:1.45;text-align:left;' +
       'cursor:pointer;opacity:0;transform:translateY(-6px);pointer-events:none;' +
       'transition:opacity 0.32s ease,transform 0.32s ease;}' +
     '#gg-music-hint[data-show="1"]{opacity:1;transform:none;pointer-events:auto;}' +

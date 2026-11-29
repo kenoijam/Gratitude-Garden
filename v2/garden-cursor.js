@@ -406,7 +406,7 @@
        gap between two of them rather than at the one it belongs to. */
     "[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 9px);" +
       "left:50%;background:rgba(29,100,102,0.95);color:#fff9e3;" +
-      "font-family:Arial,Helvetica,sans-serif;font-size:11.5px;font-weight:700;" +
+      "font-family:Arial,Helvetica,sans-serif;font-size:var(--gg-t-xs, 12px);font-weight:700;" +
       "line-height:1;letter-spacing:0.01em;padding:7px 10px;border-radius:var(--gg-r-sm);" +
       "white-space:nowrap;pointer-events:none;opacity:0;" +
       "transform:translateX(-50%) translateY(-3px);" +

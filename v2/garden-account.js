@@ -72,22 +72,22 @@
     '.ga-card{width:100%;max-width:400px;background:var(--gg-surface);border:1px solid #e6efed;' +
       'border-radius:var(--gg-r-card);padding:26px 24px 22px;box-shadow:0 8px 28px rgba(0,0,0,0.06);' +
       'box-sizing:border-box;}' +
-    '.ga-card h1{font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:600;' +
+    '.ga-card h1{font-family:Fraunces,Georgia,serif;font-size:var(--gg-t-xl, 26px);font-weight:600;' +
       "font-variation-settings:'SOFT' 50,'WONK' 0;color:#0f5132;margin:0 0 6px;text-align:center;}" +
-    '.ga-sub{font-size:15px;color:#2c7a7b;line-height:1.5;margin:0 0 18px;text-align:center;}' +
+    '.ga-sub{font-size:var(--gg-t-sm, 14px);color:#2c7a7b;line-height:1.5;margin:0 0 18px;text-align:center;}' +
     '.ga-card input{width:100%;box-sizing:border-box;padding:13px 15px;' +
-      'border:1.5px solid #d9ece9;border-radius:var(--gg-r-ctl);font-family:inherit;font-size:16px;' +
+      'border:1.5px solid #d9ece9;border-radius:var(--gg-r-ctl);font-family:inherit;font-size:var(--gg-t-md, 16px);' +
       'color:#1d6466;background:#fdfefe;}' +
     '.ga-card input:focus{outline:none;border-color:#7fcdcd;}' +
     '.ga-btn{width:100%;box-sizing:border-box;margin-top:16px;padding:14px 18px;border:none;' +
       /* THE PALETTE'S DARK TEAL. `mediumturquoise` with a `snow` label measured
          1.80 against the 4.5 a button label needs; this is the landing page's
          own primary and measures 6.49. */
-      'border-radius:var(--gg-r-ctl);background:#1d6466;color:#fff9e3;font-size:18px;font-weight:700;' +
+      'border-radius:var(--gg-r-pill);min-height:var(--gg-ctl-h, 46px);background:#1d6466;color:#fff9e3;font-size:var(--gg-t-md, 16px);font-weight:700;' +
       'font-family:inherit;cursor:pointer;transition:transform .15s,background .15s;}' +
     '.ga-btn:hover:not(:disabled){transform:scale(1.03);background:#257e78;}' +
     '.ga-btn:disabled{opacity:.55;cursor:not-allowed;transform:none;}' +
-    '.ga-msg{font-size:13px;line-height:1.5;margin:9px 0 0;min-height:1.5em;}' +
+    '.ga-msg{font-size:var(--gg-t-sm, 14px);line-height:1.5;margin:9px 0 0;min-height:1.5em;}' +
     '.ga-msg[data-tone="bad"]{color:#b3261e;}' +
     '.ga-msg[data-tone="good"]{color:#2c7a7b;}' +
     '.ga-msg[data-tone="idle"]{color:#8aa9a7;}' +
@@ -113,7 +113,7 @@
        label, since there is no label any more. */
     '#ga-friends-btn .ga-pip{display:none;position:absolute;top:-4px;right:-4px;' +
       'min-width:17px;height:17px;border-radius:var(--gg-r-pill);background:#e2557e;color:var(--gg-surface);' +
-      'font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:17px;' +
+      'font-family:Arial,Helvetica,sans-serif;font-size:var(--gg-t-xs, 12px);line-height:17px;' +
       'text-align:center;padding:0 4px;}' +
     '#ga-friends-btn[data-pending="1"] .ga-pip{display:block;}' +
     '@media (max-width:768px){#ga-friends-btn{top:16px;right:54px;width:34px;height:34px;}' +
@@ -143,14 +143,14 @@
       'transform:translateY(calc(100% + 40px));}' +
       '#ga-panel[data-open="1"]{transform:none;}}' +
     '#ga-head{padding:20px 20px 14px;border-bottom:1px solid #eaf4f2;position:relative;}' +
-    '#ga-head h2{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600;' +
+    '#ga-head h2{font-family:Fraunces,Georgia,serif;font-size:var(--gg-t-lg, 21px);font-weight:600;' +
       "font-variation-settings:'SOFT' 50,'WONK' 0;color:#0f5132;margin:0 0 4px;}" +
-    '#ga-whoami{font-size:13px;color:#2c7a7b;margin:0;}' +
+    '#ga-whoami{font-size:var(--gg-t-sm, 14px);color:#2c7a7b;margin:0;}' +
     '.ga-rename-link{background:none;border:none;padding:0 0 0 6px;color:#2c7a7b;' +
-      'font-family:inherit;font-size:13px;text-decoration:underline;cursor:pointer;}' +
+      'font-family:inherit;font-size:var(--gg-t-sm, 14px);text-decoration:underline;cursor:pointer;}' +
     '#ga-rename{margin-top:12px;}' +
     '#ga-rename input{width:100%;box-sizing:border-box;padding:10px 12px;' +
-      'border:1.5px solid #d9ece9;border-radius:var(--gg-r-ctl);font-family:inherit;font-size:14px;' +
+      'border:1.5px solid #d9ece9;border-radius:var(--gg-r-ctl);font-family:inherit;font-size:var(--gg-t-sm, 14px);' +
       'color:#1d6466;background:#fdfefe;}' +
     '#ga-rename input:focus{outline:none;border-color:#7fcdcd;}' +
     '#ga-rename .ga-act{margin-top:9px;justify-content:flex-end;}' +
@@ -159,17 +159,17 @@
       'cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;}' +
     '#ga-close:hover{background:#e1f7f7;}' +
     '#ga-body{flex:1 1 auto;overflow-y:auto;padding:16px 20px 20px;}' +
-    '.ga-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;' +
+    '.ga-h{font-size:var(--gg-t-xs, 12px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;' +
       'color:#8aa9a7;margin:18px 0 9px;}' +
     '.ga-h:first-child{margin-top:0;}' +
     '#ga-search{width:100%;box-sizing:border-box;padding:11px 13px;border:1.5px solid #d9ece9;' +
-      'border-radius:var(--gg-r-ctl);font-family:inherit;font-size:14px;color:#1d6466;background:#fdfefe;}' +
+      'border-radius:var(--gg-r-ctl);font-family:inherit;font-size:var(--gg-t-sm, 14px);color:#1d6466;background:#fdfefe;}' +
     '#ga-search:focus{outline:none;border-color:#7fcdcd;}' +
     '.ga-row{display:flex;align-items:center;gap:10px;padding:9px 0;' +
       'border-bottom:1px solid #f1f7f6;}' +
     '.ga-row:last-child{border-bottom:none;}' +
     '.ga-av{width:32px;height:32px;border-radius:50%;flex:0 0 auto;display:flex;' +
-      'align-items:center;justify-content:center;font-size:14px;font-weight:700;' +
+      'align-items:center;justify-content:center;font-size:var(--gg-t-sm, 14px);font-weight:700;' +
       'color:var(--gg-surface);background:#8fcfbe;}' +
     /* A GARDENER STANDS ON THE GARDEN'S OWN SKY, not on the initial's teal
        disc: the figure is already teal about the middle and the two merged.
@@ -179,29 +179,29 @@
     '.ga-me .ga-av{width:40px;height:40px;}' +
     '.ga-me-lines{min-width:0;}' +
     '.ga-who{flex:1 1 auto;min-width:0;}' +
-    '.ga-who b{display:block;font-size:14px;color:#0f5132;overflow:hidden;' +
+    '.ga-who b{display:block;font-size:var(--gg-t-sm, 14px);color:#0f5132;overflow:hidden;' +
       'text-overflow:ellipsis;white-space:nowrap;}' +
-    '.ga-who span{font-size:12px;color:#8aa9a7;}' +
+    '.ga-who span{font-size:var(--gg-t-xs, 12px);color:#8aa9a7;}' +
     '.ga-act{flex:0 0 auto;display:flex;gap:6px;}' +
     '.ga-mini{padding:6px 12px;border-radius:var(--gg-r-pill);border:1.5px solid #b7e4e7;' +
-      'background:rgba(255,249,227,0.92);color:#1d6466;font-family:inherit;font-size:12.5px;' +
+      'background:rgba(255,249,227,0.92);color:#1d6466;font-family:inherit;font-size:var(--gg-t-xs, 12px);' +
       'font-weight:700;cursor:pointer;transition:background .18s;}' +
     '.ga-mini:hover:not(:disabled){background:#e1f7f7;}' +
     '.ga-mini:disabled{opacity:.55;cursor:not-allowed;}' +
     '.ga-mini[data-kind="go"]{background:#1d6466;border-color:#1d6466;color:#fff9e3;}' +
     '.ga-mini[data-kind="go"]:hover:not(:disabled){background:#257e78;border-color:#257e78;}' +
     '.ga-mini[data-kind="quiet"]{background:none;border-color:#e6efed;color:#8aa9a7;}' +
-    '.ga-none{font-size:13.5px;color:#8aa9a7;line-height:1.6;margin:0;}' +
+    '.ga-none{font-size:var(--gg-t-sm, 14px);color:#8aa9a7;line-height:1.6;margin:0;}' +
     '.ga-link{display:block;width:100%;margin-top:9px;background:none;border:none;' +
-      'color:#2c7a7b;font-family:inherit;font-size:13px;text-decoration:underline;' +
+      'color:#2c7a7b;font-family:inherit;font-size:var(--gg-t-sm, 14px);text-decoration:underline;' +
       'cursor:pointer;padding:0;}' +
     '.ga-card input+input{margin-top:9px;}' +
     '#ga-signin .ga-close{position:absolute;top:16px;right:16px;width:32px;height:32px;' +
       'border-radius:50%;border:1.5px solid #b7e4e7;background:rgba(255,249,227,0.92);' +
       'color:#1d6466;cursor:pointer;display:flex;align-items:center;justify-content:center;}' +
     '.ga-bq{border:1.5px solid #eaf4f2;border-radius:var(--gg-r-ctl);padding:11px 13px;margin-bottom:10px;}' +
-    '.ga-bq b{display:block;font-size:13.5px;color:#0f5132;}' +
-    '.ga-bq p{font-size:13px;color:#2f6260;line-height:1.5;margin:4px 0 0;' +
+    '.ga-bq b{display:block;font-size:var(--gg-t-sm, 14px);color:#0f5132;}' +
+    '.ga-bq p{font-size:var(--gg-t-sm, 14px);color:#2f6260;line-height:1.5;margin:4px 0 0;' +
       'overflow-wrap:anywhere;}' +
     '.ga-bq .ga-act{margin-top:9px;justify-content:flex-end;}' +
     '.ga-bq[data-new="1"]{border-color:#f3b9cd;background:#fff7fa;}';

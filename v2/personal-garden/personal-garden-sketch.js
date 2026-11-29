@@ -36,11 +36,17 @@ let fitTitle = () => {};
    serif every other page puts its headings in. The note under it takes 15px,
    the 0.58 ratio the bouquet's steps use under their own 26px heading. */
 const NAME_FONT = "'Fraunces', 'Georgia', serif";
-const NAME_PX = 28;
+/* 26, `--gg-t-xl`, NOT 28. The scale's step for a heading that stands on
+   its own, and the figure this project's own notes already claimed for it
+   while the code said 28. It also makes the note under it land exactly on
+   `--gg-t-xs`: `fitTitle` derives that note at 0.46 of the title, and
+   0.46 * 26 is 11.96. The 2.15 ratio the pair was tuned to is kept, since
+   26 over 12 is 2.17 against 28 over 13's 2.15. */
+const NAME_PX = 26;
 /* 13, not 15. The garden's name and the line under it are a title and its
    subtext like any other, and Georgia has no semibold to lean on, so the ratio
    is what gives the title its presence: 2.15 here, the same as a bouquet step. */
-const NOTE_PX = 13;
+const NOTE_PX = 14;   /* `--gg-t-sm`, and what 0.54 * NAME_PX rounds to. */
 /* #name-wrap is nowrap and centred, so at 26px it cannot fall back to a second
    line: "Keni's Gratitude Garden" alone is 336px, and the field takes names up
    to 30 characters. fitTitle shrinks the whole title until it fits the window,
@@ -3208,7 +3214,7 @@ function buildLogo() {
     tag.style("left", "50%");
     tag.style("transform", "translateX(-50%)");
     tag.style("color", "#0f5132");
-    tag.style("font-size", "13px");
+    tag.style("font-size", "var(--gg-t-xs, 12px)");
     tag.style("font-weight", "500");
     tag.style("pointer-events", "none");
     tag.style("opacity", "0");
@@ -3468,7 +3474,10 @@ function buildUI() {
     b.style("background", primary ? "#1d6466" : "#e0e0e0");
     b.style("color", primary ? "#fff9e3" : "#555");
     b.style("border", "none");
-    b.style("border-radius", "var(--gg-r-ctl)");
+    /* A PILL, like every other button in the project. `--gg-r-ctl` 12 is the
+       FIELD and TILE corner now, so shape says what a thing does before the
+       label does. */
+    b.style("border-radius", "var(--gg-r-pill)");
     /* ONE CONTROL HEIGHT ACROSS THE PROJECT, `--gg-ctl-h` 46px, as a
        `min-height` so a wrapped label still grows. A 14px secondary and a
        16px primary in boxes that fit them exactly came out 6px different in
@@ -3569,7 +3578,7 @@ function buildUI() {
     b.html('<span style="display:block;margin:0 auto 7px;width:30px;height:30px">' +
            (icon || "") + '</span>' +
            '<span style="display:block">' + label + '</span>' +
-           '<span style="display:block;font-weight:400;font-size:12.5px;' +
+           '<span style="display:block;font-weight:400;font-size:var(--gg-t-xs, 12px);' +
            'opacity:0.85;margin-top:auto;padding-top:5px">' + under + '</span>');
     /* A FLEX COLUMN WITH THE SUB PUSHED DOWN, which is the shared garden's
        own `whereBtn` to the declaration. Both labels here are one line so it
@@ -3700,7 +3709,7 @@ function buildUI() {
 
     const nm = prettyName(sp);
     createElement("div", nm).parent(tile)
-      .style("font-size", "12.5px").style("font-weight", "600")
+      .style("font-size", "var(--gg-t-xs, 12px)").style("font-weight", "600")
       .style("color", "#0f5132").style("margin-top", "2px");
     tile.mousePressed(() => {
       chosenSpecies = sp;
@@ -3769,7 +3778,7 @@ function buildUI() {
 
   createElement("label", "And its colour").parent(hueRow)
     .style("display", "block").style("text-align", "center")
-    .style("font-size", "12.5px").style("font-weight", "600")
+    .style("font-size", "var(--gg-t-xs, 12px)").style("font-weight", "600")
     .style("color", "#0f5132").style("margin", "0 0 7px");
 
   const hueSlider = createSlider(0, 360, 200);
@@ -3841,7 +3850,7 @@ function buildUI() {
   whyBox.style("padding", "12px");
   /* 16px IS A HARD FLOOR ON ANYTHING TYPED INTO. iOS zooms the whole page in
      on a focused field under it and does not zoom back out. */
-  whyBox.style("font-size", "16px");
+  whyBox.style("font-size", "var(--gg-t-md, 16px)");
   whyBox.style("font-family", "Arial, Helvetica, sans-serif");
   whyBox.style("resize", "vertical");
   whyBox.style("margin-bottom", "14px");
@@ -3917,10 +3926,13 @@ function buildUI() {
     btn.parent(btnGrid1);
     btn.style("padding", "13px");
     btn.style("border", "2px solid #bde0d6");
-    btn.style("border-radius", "var(--gg-r-sm)");
+    /* `--gg-r-ctl`, THE SAME CORNER THE FLOWER PICKER'S TILES TAKE. Both
+       grids are the same control, a selectable option in a grid, and they
+       were 8 here against the picker's 12. */
+    btn.style("border-radius", "var(--gg-r-ctl)");
     btn.style("background", "white");
     btn.style("cursor", "pointer");
-    btn.style("font-size", "15px");
+    btn.style("font-size", "var(--gg-t-sm, 14px)");
     btn.style("transition", "all 0.15s");
     btn.style("pointer-events", "auto");
     btn.elt.addEventListener("mouseenter", () => {
@@ -3958,7 +3970,7 @@ function buildUI() {
   shadeWrap.style("margin", "-4px 0 16px");
   const shadeLabel = createP("Closer than that?").parent(shadeWrap);
   shadeLabel.style("font-family", "Arial, Helvetica, sans-serif");
-  shadeLabel.style("font-size", "12.5px");
+  shadeLabel.style("font-size", "var(--gg-t-xs, 12px)");
   shadeLabel.style("font-weight", "600");
   shadeLabel.style("letter-spacing", "0.02em");
   shadeLabel.style("color", "#5a9e8e");
@@ -3987,7 +3999,7 @@ function buildUI() {
       c.style("background", "white");
       c.style("color", "#2f6260");
       c.style("font-family", "Arial, Helvetica, sans-serif");
-      c.style("font-size", "13.5px");
+      c.style("font-size", "var(--gg-t-sm, 14px)");
       c.style("cursor", "pointer");
       c.style("pointer-events", "auto");
       c.style("transition", "background .15s, border-color .15s");
@@ -4015,19 +4027,8 @@ function buildUI() {
      They take `#1d6466` with `#fff9e3` now, which is the landing page's
      `.btn-primary` and the gardens' `.gg-btn`: **6.49**. Five buttons that
      all say "go on" now look like one control rather than three. */
-  continueBtn1 = createButton("Continue").parent(card1);
+  continueBtn1 = gbtn(card1, "Continue", true);
   continueBtn1.style("display", "none");
-  continueBtn1.style("background", "#1d6466");
-  continueBtn1.style("color", "#fff9e3");
-  continueBtn1.style("border", "none");
-  continueBtn1.style("border-radius", "var(--gg-r-ctl)");
-  continueBtn1.style("padding", "14px");
-  continueBtn1.style("font-size", "15px");
-  continueBtn1.style("font-weight", "700");
-  continueBtn1.style("width", "100%");
-  continueBtn1.style("cursor", "pointer");
-  continueBtn1.style("margin-bottom", "8px");
-  continueBtn1.style("pointer-events", "auto");
   continueBtn1.mousePressed(() => {
     if (!dayRating) return;
     showStep("prompt2");
@@ -4051,10 +4052,13 @@ function buildUI() {
     btn.parent(btnGrid2);
     btn.style("padding", "11px");
     btn.style("border", "2px solid #bde0d6");
-    btn.style("border-radius", "var(--gg-r-sm)");
+    /* `--gg-r-ctl`, THE SAME CORNER THE FLOWER PICKER'S TILES TAKE. Both
+       grids are the same control, a selectable option in a grid, and they
+       were 8 here against the picker's 12. */
+    btn.style("border-radius", "var(--gg-r-ctl)");
     btn.style("background", "white");
     btn.style("cursor", "pointer");
-    btn.style("font-size", "14px");
+    btn.style("font-size", "var(--gg-t-sm, 14px)");
     btn.style("transition", "all 0.15s");
     btn.style("pointer-events", "auto");
     btn.elt.addEventListener("mouseenter", () => {
@@ -4082,32 +4086,17 @@ function buildUI() {
     });
   });
 
-  continueBtn2 = createButton("Continue").parent(card2);
+  continueBtn2 = gbtn(card2, "Continue", true);
   continueBtn2.style("display", "none");
-  continueBtn2.style("background", "#1d6466");
-  continueBtn2.style("color", "#fff9e3");
-  continueBtn2.style("border", "none");
-  continueBtn2.style("border-radius", "var(--gg-r-ctl)");
-  continueBtn2.style("padding", "14px");
-  continueBtn2.style("font-size", "15px");
-  continueBtn2.style("font-weight", "700");
-  continueBtn2.style("width", "100%");
-  continueBtn2.style("cursor", "pointer");
-  continueBtn2.style("margin-bottom", "8px");
-  continueBtn2.style("pointer-events", "auto");
   continueBtn2.mousePressed(() => {
     if (!dayShaper) return;
     if (pickedBySelf) showStep("prompt3"); else chooseAndAsk();
   });
 
-  const backBtn2 = createButton("Back").addClass("gg-back").parent(card2);
-  backBtn2.elt.style.background = "#e0e0e0";
-  backBtn2.elt.style.color = "#666";
-  backBtn2.elt.style.border = "none";
-  backBtn2.elt.style.borderRadius = "12px";
-  backBtn2.elt.style.padding = "12px";
-  backBtn2.elt.style.fontSize = "14px";
-  backBtn2.elt.style.fontWeight = "500";
+  /* IT WROTE THROUGH `.elt.style` AND HARD-CODED A 12px RADIUS, which is the
+     token's value spelled out, so the one Back in the flow that did not use
+     `--gg-r-ctl` would have stayed put if that token ever moved. */
+  const backBtn2 = gbtn(card2, "Back", false);
   backBtn2.elt.style.width = "100%";
   backBtn2.elt.style.cursor = "pointer";
   backBtn2.elt.style.pointerEvents = "auto";
@@ -4127,7 +4116,7 @@ function buildUI() {
      summary, because a summary is the easiest thing to write; asking for
      MOMENTS asks for the particular, which is the thing that can be looked
      at. It costs one heading, one line and one placeholder. */
-  createP("Optional. One or two that stuck, good or not.").addClass("gg-sub").style("font-size", "13px").style("margin", "0 0 12px 0").style("text-align", "center").style("color", "#5a9e8e").parent(card3);
+  createP("Optional. One or two that stuck, good or not.").addClass("gg-sub").style("margin", "0 0 12px 0").style("text-align", "center").style("color", "#5a9e8e").parent(card3);
 
   journalField = createElement("textarea").parent(card3);
   journalField.attribute("maxlength", "500");
@@ -4138,7 +4127,7 @@ function buildUI() {
   journalField.style("border-radius", "var(--gg-r-ctl)");
   journalField.style("height", "150px");
   journalField.style("padding", "14px 16px");
-  journalField.style("font-size", "16px");
+  journalField.style("font-size", "var(--gg-t-md, 16px)");
   /* 14px UNDER THE FIELD, WHICH IS WHAT THE OTHER CARDS ALREADY HAD. It
      was 0, so the forward button sat flush against the bottom edge of
      the box: the card read as tight and the button as part of the
@@ -4195,9 +4184,11 @@ function buildUI() {
   const photoBtn = createButton(PHOTO_ICON + "<span>Add a photo</span>").parent(photoRow);
   photoBtn.style("background", "none");
   photoBtn.style("border", "2px dashed #bde0d6");
-  photoBtn.style("border-radius", "var(--gg-r-ctl)");
+  /* A PILL, since it is a button, dashed or not. The dash is what says
+     "add something here"; the corner says "this is a control". */
+  photoBtn.style("border-radius", "var(--gg-r-pill)");
   photoBtn.style("padding", "9px 14px");
-  photoBtn.style("font-size", "14px");
+  photoBtn.style("font-size", "var(--gg-t-sm, 14px)");
   photoBtn.style("font-weight", "700");
   photoBtn.style("color", "#2c7a7b");
   photoBtn.style("cursor", "pointer");
@@ -4216,7 +4207,7 @@ function buildUI() {
   photoThumb.style("border-radius", "var(--gg-r-sm)");
 
   const photoNote = createSpan("").parent(photoRow);
-  photoNote.style("font-size", "12.5px");
+  photoNote.style("font-size", "var(--gg-t-xs, 12px)");
   photoNote.style("color", "#8aa9a7");
 
   function refreshPhotoRow() {
@@ -4247,33 +4238,12 @@ function buildUI() {
     photoNote.html("Kept with today's entry");
   });
 
-  continueBtn3 = createButton("Continue").parent(card3);
-  continueBtn3.style("background", "#1d6466");
-  continueBtn3.style("color", "#fff9e3");
-  continueBtn3.style("border", "none");
-  continueBtn3.style("border-radius", "var(--gg-r-ctl)");
-  continueBtn3.style("padding", "14px");
-  continueBtn3.style("font-size", "15px");
-  continueBtn3.style("font-weight", "700");
-  continueBtn3.style("width", "100%");
-  continueBtn3.style("cursor", "pointer");
-  continueBtn3.style("margin-bottom", "8px");
-  continueBtn3.style("pointer-events", "auto");
+  continueBtn3 = gbtn(card3, "Continue", true);
   const journalNext = () => showStep("prompt4");
   continueBtn3.mousePressed(journalNext);
   if (window.GardenEnter) GardenEnter.on(journalField, journalNext);
 
-  const backBtn3 = createButton("Back").parent(card3);
-  backBtn3.style("background", "#e0e0e0");
-  backBtn3.style("color", "#666");
-  backBtn3.style("border", "none");
-  backBtn3.style("border-radius", "var(--gg-r-ctl)");
-  backBtn3.style("padding", "12px");
-  backBtn3.style("font-size", "14px");
-  backBtn3.style("font-weight", "500");
-  backBtn3.style("width", "100%");
-  backBtn3.style("cursor", "pointer");
-  backBtn3.style("pointer-events", "auto");
+  const backBtn3 = gbtn(card3, "Back", false);
   /* BACK FROM THE ENTRY IS `prompt2` ON BOTH PATHS, because "who or what
      affected your day" now sits directly before it either way: on the write
      path it always did, and on the flower path it was added after "why". */
@@ -4363,7 +4333,7 @@ function buildUI() {
      the skip is still named rather than hidden; the card simply no longer
      pretends to be neutral about which it hopes you pick. */
   createP(GLAD.sub)
-    .addClass("gg-sub").style("font-size", "13px").style("margin", "0 0 12px 0")
+    .addClass("gg-sub").style("margin", "0 0 12px 0")
     .style("text-align", "center").style("color", "#5a9e8e").parent(cardGlad);
 
   gratitudeField = createElement("textarea").parent(cardGlad);
@@ -4375,7 +4345,7 @@ function buildUI() {
   gratitudeField.style("border-radius", "var(--gg-r-ctl)");
   gratitudeField.style("height", "112px");
   gratitudeField.style("padding", "14px 16px");
-  gratitudeField.style("font-size", "16px");
+  gratitudeField.style("font-size", "var(--gg-t-md, 16px)");
   /* 14px UNDER THE FIELD, WHICH IS WHAT THE OTHER CARDS ALREADY HAD. It
      was 0, so the forward button sat flush against the bottom edge of
      the box: the card read as tight and the button as part of the
@@ -4390,7 +4360,7 @@ function buildUI() {
     gladBtnLabel();
   });
 
-  const continueBtn4 = createButton("See Your Flower anyway").parent(cardGlad);
+  const continueBtn4 = gbtn(cardGlad, "See Your Flower anyway", true);
   gladBtn = continueBtn4;
   /* SET IT AT BUILD, or the card is first seen carrying the literal the
      button was CREATED with. The other two calls are in the field's own
@@ -4400,17 +4370,6 @@ function buildUI() {
      "See Your Flower anyway" at full opacity, which is the worst of
      both, a control that looks ready and does nothing. */
   gladBtnLabel();
-  continueBtn4.style("background", "#1d6466");
-  continueBtn4.style("color", "#fff9e3");
-  continueBtn4.style("border", "none");
-  continueBtn4.style("border-radius", "var(--gg-r-ctl)");
-  continueBtn4.style("padding", "14px");
-  continueBtn4.style("font-size", "15px");
-  continueBtn4.style("font-weight", "700");
-  continueBtn4.style("width", "100%");
-  continueBtn4.style("cursor", "pointer");
-  continueBtn4.style("margin-bottom", "8px");
-  continueBtn4.style("pointer-events", "auto");
   continueBtn4.mousePressed(() => {
     /* THE GATE. Guarded here and not only on the label, because
        `GardenEnter` runs this same action from the keyboard: a check that
@@ -4447,17 +4406,7 @@ function buildUI() {
     updateFlowerPreview();
   });
 
-  const backBtn4 = createButton("Back").parent(cardGlad);
-  backBtn4.style("background", "#e0e0e0");
-  backBtn4.style("color", "#666");
-  backBtn4.style("border", "none");
-  backBtn4.style("border-radius", "var(--gg-r-ctl)");
-  backBtn4.style("padding", "12px");
-  backBtn4.style("font-size", "14px");
-  backBtn4.style("font-weight", "500");
-  backBtn4.style("width", "100%");
-  backBtn4.style("cursor", "pointer");
-  backBtn4.style("pointer-events", "auto");
+  const backBtn4 = gbtn(cardGlad, "Back", false);
   backBtn4.mousePressed(() => showStep("prompt3"));
 
   flowerPreviewWrap = createDiv().id("flower-preview-wrap").parent(root).addClass("gg-wrap");
@@ -4469,7 +4418,7 @@ function buildUI() {
   
   const flowerNameDiv = createDiv().id("flower-name").parent(card4);
   flowerNameDiv.style("text-align", "center");
-  flowerNameDiv.style("font-size", "13px");
+  flowerNameDiv.style("font-size", "var(--gg-t-sm, 14px)");
   flowerNameDiv.style("color", "#2c7a7b");
   flowerNameDiv.style("font-style", "italic");
   flowerNameDiv.style("margin-bottom", "10px");
@@ -4484,7 +4433,7 @@ function buildUI() {
 
   const quoteDiv = createDiv().id("flower-quote").parent(card4);
   quoteDiv.style("text-align", "center");
-  quoteDiv.style("font-size", "13px");
+  quoteDiv.style("font-size", "var(--gg-t-sm, 14px)");
   quoteDiv.style("color", "#4a7c6f");
   quoteDiv.style("font-style", "italic");
   quoteDiv.style("margin", "0 0 14px 0");
@@ -4500,18 +4449,7 @@ function buildUI() {
      control at all, which is correct, since on that path the day chose the
      flower and a random hue is part of that. */
 
-  plantBtn = createButton("Plant in Garden").parent(card4);
-  plantBtn.style("background", "#1d6466");
-  plantBtn.style("color", "#fff9e3");
-  plantBtn.style("border", "none");
-  plantBtn.style("border-radius", "var(--gg-r-ctl)");
-  plantBtn.style("padding", "14px");
-  plantBtn.style("font-size", "15px");
-  plantBtn.style("font-weight", "700");
-  plantBtn.style("width", "100%");
-  plantBtn.style("cursor", "pointer");
-  plantBtn.style("margin-bottom", "8px");
-  plantBtn.style("pointer-events", "auto");
+  plantBtn = gbtn(card4, "Plant in Garden", true);
 
   /* ════════════════════════════════ PLANTING IS HELD, NOT TAPPED
      Norton, Mochon & Ariely's IKEA effect: the labour somebody puts into a
@@ -4717,7 +4655,14 @@ saveBtn.mousePressed(() => {
       titlePx -= 1;
     }
     /* the note keeps the 0.58 ratio it was given, and the two stay 5px apart */
-    const notePx = Math.max(10, Math.round(titlePx * 0.46));
+    /* 0.54, NOT 0.46, SO THE NOTE LANDS ON `--gg-t-sm`. 0.46 of the title's
+       26 is 12, and the shared garden's own daily note is 14: the same id
+       on the same kind of line, two sizes. 0.54 * 26 is 14.04. The pair's
+       interval goes 2.15 to 1.86, which still reads as a step, since the
+       title is Fraunces semibold and the note is Arial. The RATIO is kept
+       rather than a fixed size, so the two still shrink together when
+       `fitTitle` narrows the title on a small window. */
+    const notePx = Math.max(10, Math.round(titlePx * 0.54));
     dailyNote.style("font-size", notePx + "px");
     /* 1.58 AND 12, AND BOTH NUMBERS WERE WRONG. `1.38` is the title's
        LINE HEIGHT, but the name is an `<input>` carrying 2px of padding
