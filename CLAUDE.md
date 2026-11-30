@@ -4928,6 +4928,24 @@ the account module, so it runs before anything reads storage.
   - Three forms, all verified: `/v2/?reset=1` lands clean on the after,
     `/v2/?reset=1&to=before` lands clean on the before, and `?reset=1` on any
     sub-page clears and stays on that page.
+- **ONE TAB, AND THE RESET URL IS ALWAYS A `/v2/` URL.** Both tools live in
+  `v2/garden-cursor.js` and the ROOT HAS NEITHER: typing `?reset=1` or
+  `?replant=1` on `/` runs nothing at all, silently, and does not even strip
+  itself from the address bar. That is not a bug to fix in the root, because
+  `localStorage` is scoped to the ORIGIN, so clearing from v2 clears for
+  both; `&to=before` is what decides where you land. **So the facilitator
+  always pastes a v2 URL, even when the participant is about to use v1.**
+- **A PAGE LEFT OPEN IN ANOTHER TAB PUTS EVERYTHING BACK, AND IT PUTS THE
+  ONCE A DAY MARKER BACK WITH IT.** The sketch holds `flowers` in memory and
+  `saveGarden` writes that array through `GardenStore`, so a garden tab that
+  was open BEFORE the reset is holding the old garden and will write it out
+  again on its next save. **Measured**: with a garden page open, clearing the
+  whole of `localStorage` and letting it save restored
+  `personal_gratitude_garden`, `personal_gratitude_garden_name` AND
+  `gratitude_last_planted`. That last one is the one that hurts, since it
+  sends the next participant straight to the meadow with no prompts and
+  nothing on screen says why. **Reset in the tab they are going to use, and
+  have no other copy of the site open while you do it.**
 - **`?replant=1` IS THE SCALPEL WHERE `?reset=1` IS THE HAMMER.** Mid
   interview the useful thing is "try that once more", and a full reset is
   the wrong tool: it wipes the garden they just made and sits them through
